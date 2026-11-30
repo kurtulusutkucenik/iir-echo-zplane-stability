@@ -214,6 +214,12 @@ run('src/main.m')
 | T7 | 3 PNG figürü (> 30 KB) | tamam |
 | T8 | parametre dosyası tutarlılığı | `N = 4000`, `a = 0.6 / 1.1` |
 
+Aynı testler her `push` ve `pull_request` olayında **GitHub Actions** üzerinde
+(Ubuntu + Octave, `.github/workflows/tests.yml`) yeniden koşar: iş önce
+`src/main.m`'i çalıştırıp WAV/PNG dosyalarını üretir, ardından T1–T8'i koşar.
+Bir test kalırsa `exit(1)` ile iş başarısız olur, rozet kırmızıya döner; test
+özeti job summary'ye, üretilen dosyalar artifact olarak 14 gün saklanır.
+
 ---
 
 ## 8. Sonuç
@@ -256,5 +262,7 @@ tools/                     demo ses üretimi
 tests/run_tests.m          T1–T8 otomatik testler
 outputs/                   3 WAV + 3 PNG
 run.sh                     dizinden bağımsız çalıştırıcı
+.github/workflows/tests.yml  CI: her push'ta main.m + T1–T8
+docs/rapor.md              bu rapor
 ```
 
