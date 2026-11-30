@@ -18,6 +18,7 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 .
 ├── README.md
 ├── LICENSE
+├── run.sh                                  # Hangi dizinden olursa olsun projeyi çalıştırır
 ├── audio/
 │   └── clean_input.wav                     # 16 kHz, mono, 2 s giriş sinyali
 ├── src/
@@ -133,6 +134,9 @@ octave --eval "pkg install -forge signal"
 
 # projeyi çalıştır (çalışma dizininden bağımsız)
 octave --persist src/main.m
+
+# ya da kolaylaştırıcı betikle (hangi dizinden çağırırsanız çağırın)
+bash run.sh
 ```
 
 ### MATLAB
