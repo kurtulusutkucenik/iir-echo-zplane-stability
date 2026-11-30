@@ -6,6 +6,9 @@ Bir ses sinyaline geri beslemeli (IIR) yankı uygulayan `y[n] = x[n] + a·y[n-N]
 sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davranışı ve
 **3B |H(z)| yüzeyi** bu projede birlikte incelenir.
 
+**Teslim raporu:** [`docs/rapor.md`](docs/rapor.md) — denklemler, ölçümler ve
+figürler tek dosyada.
+
 ![2D karşılaştırma](outputs/stability_comparison_2d.png)
 
 ![3D |H(z)| yüzeyi](outputs/hz_surface_3d.png)
@@ -21,6 +24,8 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 ├── README.md
 ├── LICENSE
 ├── run.sh                                  # Hangi dizinden olursa olsun projeyi çalıştırır
+├── docs/
+│   └── rapor.md                            # Teslim raporu (tek dosya, okunur özet)
 ├── audio/
 │   └── clean_input.wav                     # 16 kHz, mono, 2 s giriş sinyali
 ├── src/
