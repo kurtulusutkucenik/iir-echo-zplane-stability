@@ -1,5 +1,7 @@
 # Ayrık Zamanlı IIR Yankı Sistemi ve Z-Düzlemi Kararlılık Analizi
 
+[![testler](https://github.com/kurtulusutkucenik/iir-echo-zplane-stability/actions/workflows/tests.yml/badge.svg)](https://github.com/kurtulusutkucenik/iir-echo-zplane-stability/actions/workflows/tests.yml)
+
 **Ortam:** MATLAB ve GNU Octave 9.4.0 (aynı kod, sıfır hata)
 
 Bir ses sinyaline geri beslemeli (IIR) yankı uygulayan `y[n] = x[n] + a·y[n-N]`
@@ -24,6 +26,9 @@ figürler tek dosyada.
 ├── README.md
 ├── LICENSE
 ├── run.sh                                  # Hangi dizinden olursa olsun projeyi çalıştırır
+├── .github/
+│   └── workflows/
+│       └── tests.yml                       # GitHub Actions: her push'ta main.m + T1–T8
 ├── docs/
 │   └── rapor.md                            # Teslim raporu (tek dosya, okunur özet)
 ├── audio/
@@ -219,6 +224,12 @@ SONUC: TUM TESTLER GECTI
 
 > T6 ve T7, `outputs/` klasöründeki dosyaları denetler; testlerden önce `main.m`
 > en az bir kez çalıştırılmış olmalıdır.
+
+**Otomatik doğrulama (CI):** `.github/workflows/tests.yml`, her `push` ve
+`pull_request` olayında Ubuntu + Octave ortamında `src/main.m`'i çalıştırır,
+ardından T1–T8 testlerini koşar. Testlerden biri kalırsa iş kırmızı olur; test
+özeti **Actions → testler → Summary** sekmesine yazılır, üretilen WAV/PNG
+dosyaları ise artifact olarak saklanır (14 gün).
 
 ### Giriş sinyali hakkında
 

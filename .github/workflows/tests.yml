@@ -1,0 +1,59 @@
+name: testler
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  octave:
+    name: Octave + signal (ubuntu-latest)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Octave ve grafik bagimliliklarini kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            octave octave-signal xvfb gnuplot-nox
+          octave --version | head -1
+
+      - name: Ana betik (3 WAV + 3 PNG uretimi)
+        run: xvfb-run -a octave --no-gui --quiet --eval "run('src/main.m')"
+
+      - name: Testler (T1-T8)
+        run: |
+          set -o pipefail
+          xvfb-run -a octave --no-gui --quiet \
+            --eval "addpath('tests'); ok = run_tests(); exit(double(~ok));" \
+            | tee testler.txt
+
+      - name: Ozet (job summary)
+        if: always()
+        run: |
+          {
+            echo "### Test ozeti"
+            echo '```'
+            tail -n 20 testler.txt 2>/dev/null || echo "(test ciktisi yok)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ciktilari sakla (WAV + PNG)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: outputs-${{ github.run_number }}
+          path: outputs/
+          if-no-files-found: warn
+          retention-days: 14
