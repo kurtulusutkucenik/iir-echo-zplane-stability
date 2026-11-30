@@ -1,19 +1,11 @@
 function x = dsp_generate_demo_audio(out_file)
-%DSP_GENERATE_DEMO_AUDIO  Proje için 16 kHz / mono / 2 s demo giriş sinyali üretir.
+%DSP_GENERATE_DEMO_AUDIO  Demo giris sinyali uretir (16 kHz, mono, 2 s).
 %
 %   x = dsp_generate_demo_audio(out_file)
 %
-%   Giriş dosyası (audio/clean_input.wav) hazır değilse main.m bu fonksiyonu
-%   çağırarak deterministik bir test sinyali oluşturur. Sinyal, sistemin
-%   davranışını en net gösteren biçimde tasarlanmıştır:
-%
-%     * 0.30 s uzunluğunda, Gauss zarflı lineer chirp darbesi (150 -> 3000 Hz)
-%       -> zaman domeninde 250 ms arayla beliren yankı kopyaları tek tek
-%          seçilebilir (kararlı: sönümlenen, kararsız: büyüyen paketler)
-%       -> spektrumu düz ve dalgasız olduğu için tarak filtre (comb filter)
-%          dişleri frekans domeninde bozulmadan görünür
-%
-%   Çıkış dosyası yoksa oluşturur; tepe genliği 0.85'e ölçeklenir.
+%   150 -> 3000 Hz Gauss zarfli chirp darbesi: yanki kopyalari zaman
+%   domeninde tek tek secilebilir, spektrumu duz oldugu icin tarak filtre
+%   disleri frekans domeninde bozulmadan gorunur.
 
   if nargin < 1 || isempty(out_file)
     out_file = fullfile('audio', 'clean_input.wav');
@@ -22,33 +14,29 @@ function x = dsp_generate_demo_audio(out_file)
   fs   = 16000;
   dur  = 2.0;
   Ntot = round(dur * fs);
-  t0   = 0.15;        % darbenin başlangıcı [s]
-  bdur = 0.30;        % darbe süresi [s]
-  sig  = 0.07;        % Gauss zarf standart sapması [s]
-  f_lo = 150;         % chirp başlangıç frekansı [Hz]
-  f_hi = 3000;        % chirp bitiş frekansı [Hz]
+  t0   = 0.15;   % darbe baslangici [s]
+  bdur = 0.30;   % darbe suresi [s]
+  sig  = 0.07;   % Gauss zarf standart sapmasi [s]
+  f_lo = 150;
+  f_hi = 3000;
 
-  tb = (0:round(bdur*fs)-1)' / fs;                 % darbe zaman ekseni
-  tau = tb - bdur/2;                               % darbe merkezine göre
-  env = exp(-(tau / sig).^2);                      % Gauss zarfı
+  tb      = (0:round(bdur*fs)-1)' / fs;
+  tau     = tb - bdur/2;
+  env     = exp(-(tau / sig).^2);
   k_chirp = (f_hi - f_lo) / bdur;
-  phase = 2 * pi * (f_lo * tb + 0.5 * k_chirp * tb.^2);
-  burst = env .* sin(phase);
+  phase   = 2 * pi * (f_lo * tb + 0.5 * k_chirp * tb.^2);
+  burst   = env .* sin(phase);
 
-  % Darbe yerleştir
   i1 = round(t0 * fs) + 1;
   i2 = i1 + numel(burst) - 1;
   if i2 > Ntot
-    error('dsp_generate_demo_audio: darbe 2 s penceresine sığmıyor.');
+    error('dsp_generate_demo_audio: darbe 2 s penceresine sigmiyor.');
   end
 
   x = zeros(Ntot, 1);
-  x(i1:i2) = x(i1:i2) + burst;
-
-  % Güvenli tepe seviyesi (0.85)
+  x(i1:i2) = burst;
   x = 0.85 * x / max(abs(x));
 
-  % yaz
   out_dir = fileparts(out_file);
   if ~isempty(out_dir) && ~exist(out_dir, 'dir')
     mkdir(out_dir);
