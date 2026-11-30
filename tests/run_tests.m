@@ -118,6 +118,15 @@ function ok = run_tests()
   [n_ok, n_kalan] = rapor(n_ok, n_kalan, 'T7  3 PNG figuru (> 30 KB)', ...
                           e7 == 0, yorum(e7, ' -> once main.m calistirin'));
 
+  % ---- T8: tek ayar noktasi (config) tutarli mi ----
+  cfg   = dsp_default_config();
+  N_cfg = round(cfg.delay_sec * cfg.fs_expected);
+  kosul = isstruct(cfg) && cfg.a_stable < 1 && cfg.a_unstable >= 1 && ...
+          cfg.delay_sec > 0 && cfg.peak_limit <= 1 && N_cfg > 0;
+  [n_ok, n_kalan] = rapor(n_ok, n_kalan, 'T8  dsp_default_config tutarli', ...
+                          kosul, sprintf('N = %d, a = %.1f / %.1f', N_cfg, ...
+                          cfg.a_stable, cfg.a_unstable));
+
   % ---- ozet ----
   fprintf('----------------------------------\n');
   fprintf('Gecen: %d  |  Kalan: %d\n', n_ok, n_kalan);

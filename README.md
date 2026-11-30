@@ -25,6 +25,7 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 │   └── clean_input.wav                     # 16 kHz, mono, 2 s giriş sinyali
 ├── src/
 │   ├── main.m                              # Ana betik (ses üretir, doğrular, grafikleri kaydeder)
+│   ├── dsp_default_config.m                # Tüm parametreler (tek ayar noktası)
 │   ├── dsp_echo_loop.m                     # Fark denklemi – açık for döngüsü
 │   ├── plot_2d_analysis.m                  # 3x2 karşılaştırma figürü (kutup-sıfır / zaman / FFT)
 │   ├── plot_3d_surface.m                   # Kompleks Z-düzleminde |H(z)| yüzeyi + birim çember
@@ -32,7 +33,7 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 ├── tools/
 │   └── dsp_generate_demo_audio.m           # clean_input.wav yoksa deterministik demo sinyali üretir
 ├── tests/
-│   └── run_tests.m                         # 7 otomatik doğrulama testi (T1–T7)
+│   └── run_tests.m                         # 8 otomatik doğrulama testi (T1–T8)
 └── outputs/
     ├── echo_stable_a0.6.wav
     ├── echo_unstable_a1.1_clipped.wav
@@ -156,12 +157,35 @@ run('src/main.m')
 > bloğu bulunur; aynı dosya MATLAB'de bu blok atlanarak çalışır.
 > Grafikler `print(fig, 'dosya.png', '-dpng', '-r300')` ile kaydedilir (iki ortamda da aynı).
 
+### Parametreleri değiştirme
+
+Tüm ayarlar tek dosyada toplanmıştır: **`src/dsp_default_config.m`**. Örneğin yankı
+gecikmesini 125 ms yapmak için sadece şu satır değiştirilir:
+
+```matlab
+cfg.delay_sec = 0.125;   % N = round(0.125 * 16000) = 2000 ornek
+```
+
+`cfg.a_stable` / `cfg.a_unstable` değiştiğinde WAV dosya adları da otomatik
+güncellenir (`echo_stable_a0.5.wav` gibi); grafik başlıkları ve konsol özeti aynı
+değerleri kullanır. `cfg.peak_limit` (varsayılan `0.99`) WAV'a yazmadan önce
+uygulanan güvenli tepe sınırıdır. Giriş dosyasının örnekleme frekansı
+`cfg.fs_expected`'tan farklıysa `main.m` uyarı basar ama çalışmaya devam eder.
+
+| Alan | Varsayılan | Anlamı |
+|---|---|---|
+| `cfg.delay_sec` | `0.25` | Yankı gecikmesi [s] (`N = round(delay_sec*fs)`) |
+| `cfg.a_stable` | `0.6` | Kararlı örnek kazanç (`|a| < 1`) |
+| `cfg.a_unstable` | `1.1` | Kararsız örnek kazanç (`|a| ≥ 1`) |
+| `cfg.peak_limit` | `0.99` | WAV tepe sınırı |
+| `cfg.fs_expected` | `16000` | Beklenen örnekleme frekansı [Hz] |
+
 ### Testler
 
-`tests/run_tests.m` yedi otomatik kontrol yapar (T1–T7): açık döngü çıkışının
+`tests/run_tests.m` sekiz otomatik kontrol yapar (T1–T8): açık döngü çıkışının
 `filter()` ile eşitliği, `N = 1` özel durumu, kutup yarıçapının `|a|^(1/N)` olması,
-kararlılık sınırı, hatalı girişlerin yakalanması ve üretilen WAV/PNG dosyalarının
-geçerliliği.
+kararlılık sınırı, hatalı girişlerin yakalanması, üretilen WAV/PNG dosyalarının
+geçerliliği ve parametre dosyasının tutarlılığı.
 
 ```bash
 # proje kökünde
@@ -182,8 +206,9 @@ Beklenen çıktı:
 [GECTI] T5  hatali girisler hata veriyor       4/4 durum yakalandi
 [GECTI] T6  3 WAV ciktisi (16 kHz, 2 s)        tamam
 [GECTI] T7  3 PNG figuru (> 30 KB)             tamam
+[GECTI] T8  dsp_default_config tutarli         N = 4000, a = 0.6 / 1.1
 ----------------------------------
-Gecen: 7  |  Kalan: 0
+Gecen: 8  |  Kalan: 0
 SONUC: TUM TESTLER GECTI
 ```
 

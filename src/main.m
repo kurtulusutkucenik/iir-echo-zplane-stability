@@ -38,11 +38,17 @@ fprintf('Giris dosyasi : %s\n', audio_file);
 fprintf('fs = %d Hz, sure = %.3f s, ornek sayisi = %d, tepe = %.3f\n\n', ...
         fs, numel(x)/fs, numel(x), max(abs(x)));
 
-%% 2) Sistem parametreleri
-delay_sec  = 0.25;
+%% 2) Sistem parametreleri (tek ayar noktasi: src/dsp_default_config.m)
+cfg        = dsp_default_config();
+delay_sec  = cfg.delay_sec;
+a_stable   = cfg.a_stable;
+a_unstable = cfg.a_unstable;
 N          = round(delay_sec * fs);
-a_stable   = 0.6;
-a_unstable = 1.1;
+
+if fs ~= cfg.fs_expected
+    fprintf('[UYARI] Giris %d Hz, beklenen %d Hz; N = %d ornege gore hesaplandi.\n', ...
+            fs, cfg.fs_expected, N);
+end
 
 fprintf('Gecikme = %.3f s -> N = %d ornek\n', delay_sec, N);
 fprintf('a_stable = %.1f,  a_unstable = %.1f\n\n', a_stable, a_unstable);
@@ -72,25 +78,28 @@ fprintf('Sonuclar birbirini tutuyor mu? %s\n\n', dogrulama);
 %% 4) Ses cikislari
 y_out_s = y_loop_s;
 peak_s  = max(abs(y_out_s));
-if peak_s > 0.99
-    y_out_s = 0.99 * y_out_s / peak_s;
+if peak_s > cfg.peak_limit
+    y_out_s = cfg.peak_limit * y_out_s / peak_s;
 end
-file_s = fullfile(out_dir, 'echo_stable_a0.6.wav');
+file_s = fullfile(out_dir, sprintf('echo_stable_a%.1f.wav', a_stable));
 audiowrite(file_s, y_out_s, fs);
 
 y_clip    = max(min(y_loop_u, 1), -1);      % tasma kirpilir
-file_clip = fullfile(out_dir, 'echo_unstable_a1.1_clipped.wav');
+file_clip = fullfile(out_dir, ...
+                     sprintf('echo_unstable_a%.1f_clipped.wav', a_unstable));
 audiowrite(file_clip, y_clip, fs);
 
 y_norm    = y_loop_u / max(abs(y_loop_u));  % ustel buyume normalize edilir
-file_norm = fullfile(out_dir, 'echo_unstable_a1.1_normalized.wav');
+file_norm = fullfile(out_dir, ...
+                     sprintf('echo_unstable_a%.1f_normalized.wav', a_unstable));
 audiowrite(file_norm, y_norm, fs);
 
 %% 5) Istatistikler
 n_echo = floor((numel(x) - 1) / N);
 fprintf('--- Cikis istatistikleri ---\n');
 fprintf('a = %.1f : tepe = %.3f  (olcekleme: %.3f), RMS = %.3f\n', ...
-        a_stable, peak_s, 0.99/max(peak_s, 0.99), sqrt(mean(y_loop_s.^2)));
+        a_stable, peak_s, cfg.peak_limit/max(peak_s, cfg.peak_limit), ...
+        sqrt(mean(y_loop_s.^2)));
 fprintf('a = %.1f : tepe = %.3f, beklenen buyume ~ a^n = %.3f (n = %d yanki)\n', ...
         a_unstable, max(abs(y_loop_u)), a_unstable^n_echo, n_echo);
 fprintf('a = %.1f : kirpilan ornek orani = %.2f %%\n\n', ...
