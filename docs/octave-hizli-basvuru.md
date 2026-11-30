@@ -4,6 +4,11 @@ Bu belge Octave'ı **hiç kullanmamış** biri için hazırlandı; sonunda bu pr
 tek başına çalıştırıp doğrulayabilecek kadar bilgi verir.
 (Octave = MATLAB ile aynı dili konuşan, ücretsiz ve açık kaynak program.)
 
+Bu belgenin **PDF sürümü** de depoda: `docs/octave-hizli-basvuru.pdf`
+(4 sayfa, A4 — çift tıklayıp açabilirsiniz). `.md` dosyasını açan bir
+görüntüleyici kayıtlı değilse `xdg-open` onu düz metin olarak açabilir;
+o durumda PDF'i ya da GitHub'daki biçimli sayfayı kullanın.
+
 ---
 
 ## 1. Octave'ı çalıştırmanın üç yolu

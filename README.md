@@ -9,9 +9,17 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 **3B |H(z)| yüzeyi** bu projede birlikte incelenir.
 
 **Teslim raporu:** [`docs/rapor.md`](docs/rapor.md) — denklemler, ölçümler ve
-figürler tek dosyada.
+figürler tek dosyada. **PDF:** [`docs/rapor.pdf`](docs/rapor.pdf) (6 sayfa, A4)
 **Octave'a yeni misiniz?** [`docs/octave-hizli-basvuru.md`](docs/octave-hizli-basvuru.md)
 — istem karışıklığı (`octave:1>` vs `$`), temel komutlar, mini alıştırma.
+**PDF:** [`docs/octave-hizli-basvuru.pdf`](docs/octave-hizli-basvuru.pdf) (4 sayfa, A4)
+
+> **`.md` dosyaları nasıl okunur?** Masaüstünde markdown için kayıtlı bir
+> görüntüleyici yoksa `xdg-open` dosyayı LibreOffice Writer'da açabilir (düz metin
+> gibi görünür). En rahatı: **PDF'leri çift tıklayarak** açmak
+> (`xdg-open docs/rapor.pdf`) ya da GitHub'da ilgili sayfayı tarayıcıda okumak —
+> markdown orada biçimli görüntülenir. VS Code varsa
+> `code docs/rapor.md` + `Ctrl+Shift+V` de markdown önizlemesi verir.
 
 ![2D karşılaştırma](outputs/stability_comparison_2d.png)
 
@@ -33,7 +41,9 @@ figürler tek dosyada.
 │       └── tests.yml                       # GitHub Actions: her push'ta main.m + T1–T8
 ├── docs/
 │   ├── rapor.md                            # Teslim raporu (tek dosya, okunur özet)
-│   └── octave-hizli-basvuru.md             # Octave'a yeni başlayanlar için kılavuz
+│   ├── rapor.pdf                           # Aynı raporun PDF sürümü (6 sayfa, A4)
+│   ├── octave-hizli-basvuru.md             # Octave'a yeni başlayanlar için kılavuz
+│   └── octave-hizli-basvuru.pdf            # Kılavuzun PDF sürümü (4 sayfa, A4)
 ├── audio/
 │   └── clean_input.wav                     # 16 kHz, mono, 2 s giriş sinyali
 ├── src/
@@ -45,7 +55,8 @@ figürler tek dosyada.
 │   └── plot_stability_map.m                # |a| taraması: kararlılık sınırı (a = 1)
 ├── tools/
 │   ├── dsp_generate_demo_audio.m           # clean_input.wav yoksa deterministik demo sinyali üretir
-│   └── kontrol_elle.m                      # Testlerden bağımsız 5 elle teori kontrolü (C1–C5)
+│   ├── kontrol_elle.m                      # Testlerden bağımsız 5 elle teori kontrolü (C1–C5)
+│   └── build_pdf.sh                        # docs/*.md -> docs/*.pdf (pandoc + chromium)
 ├── tests/
 │   └── run_tests.m                         # 8 otomatik doğrulama testi (T1–T8)
 └── outputs/
@@ -272,6 +283,20 @@ SONUC: 5/5 ELLE KONTROL GECTI
 | C3 | dürtü yanıtı yalnızca `N`'nin katlarında (`mN`) sıfırdan farklı, genliği `a^m` |
 | C4 | tarak filtresi: DC'de `1/(1-a)` kazanç, `f_s/(2N)`'de `1/(1+a)` çukur |
 | C5 | `a = 1` marjinal durum: basamak girişte `y[n] = ⌊n/N⌋ + 1`, yani sınırlı değil, doğrusal büyür |
+
+### Belgeleri PDF'e çevirme
+
+`docs/*.md` dosyalarının okunur PDF sürümleri depoda hazır
+(`docs/rapor.pdf` — 6 sayfa, `docs/octave-hizli-basvuru.pdf` — 4 sayfa, A4).
+Markdown'ı güncelledikten sonra yeniden üretmek için:
+
+```bash
+bash tools/build_pdf.sh        # pandoc + chromium (headless), denklemler MathML
+```
+
+> `.md` dosyalarını doğrudan açan bir görüntüleyici kayıtlı değilse `xdg-open`
+> bunları LibreOffice Writer'da düz metin olarak açar. PDF'ler çift tıklamayla
+> açılır; VS Code kullanıyorsanız `Ctrl+Shift+V` markdown önizlemesi verir.
 
 ### Giriş sinyali hakkında
 

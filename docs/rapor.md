@@ -266,10 +266,13 @@ src/main.m                 ana betik (uçtan uca akış)
 tools/dsp_generate_demo_audio.m  demo chirp giriş sinyali
 tools/kontrol_elle.m       C1–C5: testlerden bağımsız elle teori doğrulaması
 tests/run_tests.m          T1–T8 otomatik testler
+tools/build_pdf.sh         docs/*.md -> docs/*.pdf (pandoc + chromium)
 outputs/                   3 WAV + 3 PNG
 run.sh                     dizinden bağımsız çalıştırıcı
 .github/workflows/tests.yml  CI: her push'ta main.m + T1–T8
 docs/rapor.md              bu rapor
+docs/rapor.pdf             bu raporun PDF sürümü (6 sayfa, A4)
 docs/octave-hizli-basvuru.md  Octave kullanım kılavuzu (yeni başlayanlar)
+docs/octave-hizli-basvuru.pdf aynı kılavuzun PDF sürümü (4 sayfa, A4)
 ```
 
