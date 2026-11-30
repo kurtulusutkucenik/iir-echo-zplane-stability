@@ -1,0 +1,13 @@
+# MATLAB / Octave geçici dosyaları
+octave-workspace
+*.asv
+*.m~
+*.autosave
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+
+# Editör
+.vscode/
+.idea/

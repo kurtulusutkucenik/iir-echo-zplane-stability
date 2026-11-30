@@ -1,0 +1,228 @@
+# Ayrık Zamanlı IIR Yankı Sistemi ve Z-Düzlemi Kararlılık Analizi
+
+**Ortam:** MATLAB ve GNU Octave 9.4.0 (aynı kod, sıfır hata)
+
+Bir ses sinyaline geri beslemeli (IIR) yankı uygulayan `y[n] = x[n] + a·y[n-N]`
+sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davranışı ve
+**3B |H(z)| yüzeyi** bu projede birlikte incelenir.
+
+![2D karşılaştırma](outputs/stability_comparison_2d.png)
+
+![3D |H(z)| yüzeyi](outputs/hz_surface_3d.png)
+
+---
+
+## 1. Dosya Yapısı
+
+```
+.
+├── README.md
+├── LICENSE
+├── audio/
+│   └── clean_input.wav                     # 16 kHz, mono, 2 s giriş sinyali
+├── src/
+│   ├── main.m                              # Ana betik (ses üretir, doğrular, grafikleri kaydeder)
+│   ├── dsp_echo_loop.m                     # Fark denklemi – açık for döngüsü
+│   ├── plot_2d_analysis.m                  # 3x2 karşılaştırma figürü (kutup-sıfır / zaman / FFT)
+│   └── plot_3d_surface.m                   # Kompleks Z-düzleminde |H(z)| yüzeyi + birim çember
+├── tools/
+│   └── dsp_generate_demo_audio.m           # clean_input.wav yoksa deterministik demo sinyali üretir
+└── outputs/
+    ├── echo_stable_a0.6.wav
+    ├── echo_unstable_a1.1_clipped.wav
+    ├── echo_unstable_a1.1_normalized.wav
+    ├── stability_comparison_2d.png
+    └── hz_surface_3d.png
+```
+
+---
+
+## 2. Matematiksel Çıkarım
+
+### 2.1 Fark denklemi ve transfer fonksiyonu
+
+Sistem, girişe gecikmiş ve `a` katsayısıyla zayıflatılmış (veya kuvvetlendirilmiş)
+çıkışını ekler:
+
+$$
+y[n] = x[n] + a \cdot y[n - N]
+$$
+
+İki tarafın Z-dönüşümü alınır (başlangıç koşulları sıfır):
+
+$$
+Y(z) = X(z) + a\,z^{-N} Y(z)
+$$
+
+$$
+Y(z)\left(1 - a z^{-N}\right) = X(z)
+\quad\Longrightarrow\quad
+H(z) = \frac{Y(z)}{X(z)} = \frac{1}{1 - a\,z^{-N}}
+$$
+
+Payı ve paydayı `z^N` ile çarparak kutup-sıfır biçimi elde edilir:
+
+$$
+H(z) = \frac{z^{N}}{z^{N} - a}
+$$
+
+### 2.2 Kutuplar, sıfırlar ve kararlılık kriteri
+
+- **Sıfırlar:** `z^{N} = 0` → orijinde **N katlı sıfır** (`z = 0`).
+- **Kutuplar:** `z^{N} - a = 0` →
+
+$$
+z_k = |a|^{1/N}\,e^{\,j\frac{2\pi k}{N}},
+\qquad k = 0, 1, \dots, N-1
+$$
+
+Bütün kutuplar aynı yarıçap üzerindedir:
+
+$$
+|z_k| = |a|^{1/N}
+$$
+
+Ayrık zamanlı bir sistem **BIBO kararlıdır** ancak ve ancak **tüm kutupları
+birim çemberin kesinlikle içinde** ise (`|z_k| < 1`):
+
+$$
+|a|^{1/N} < 1 \iff |a| < 1
+$$
+
+| Durum | Katsayı | Kutup yarıçapı (`N = 12`) | Davranış |
+|---|---|---|---|
+| Kararlı | `a = 0.6` | `0.6^{1/12} = 0.9583` | Yankılar her turda `0.6` ile söner |
+| Kararsız | `a = 1.1` | `1.1^{1/12} = 1.0080` | Kutuplar birim çemberin **dışında**, yankılar üstel büyür |
+
+İmpuls yanıtı sonsuz uzunluktadır (IIR):
+
+$$
+h[n] = \sum_{k=0}^{\infty} a^{k}\,\delta[n - kN]
+$$
+
+`|a| > 1` için `h[n]` sınırlanmaz → sistem kararsızdır. Bu projede `a = 1.1`,
+`N = 4000` örnek (250 ms) ile 2 s'lik pencerede ~7 yankı tamamlanır; beklenen
+tepe büyümesi `a^{7} = 1.949` mertebesindedir.
+
+### 2.3 Tarak (comb) filtre etkisi
+
+Birim çember üzerinde `z = e^{jω}`, `ω = 2πf/fs`:
+
+$$
+\left|H(e^{j\omega})\right| = \frac{1}{\left|1 - a\,e^{-j\omega N}\right|}
+$$
+
+`a > 0` için:
+
+- **Tepe noktaları** (`e^{-jωN} = 1`): `f = k·fs/N = k·4 Hz` → `|H| = 1/(1-a)`
+- **Çukurlar** (`e^{-jωN} = -1`): `f = (2k+1)·fs/(2N) = 2 + 4k Hz` → `|H| = 1/(1+a)`
+
+Yani 250 ms'lik yankı, frekans ekseninde **4 Hz aralıklı bir tarak** oluşturur
+(`a = 0.6` için tepe/çukur oranı `1.6/0.4 = 4`). Bu yapı, `outputs/stability_comparison_2d.png`
+içindeki alt sıradaki yakınlaştırma (inset) penceresinde net biçimde görülür.
+
+---
+
+## 3. Kurulum ve Çalıştırma
+
+### GNU Octave
+
+```bash
+# signal paketi (yalnızca bir kez)
+octave --eval "pkg install -forge signal"
+
+# projeyi çalıştır (çalışma dizininden bağımsız)
+octave --persist src/main.m
+```
+
+### MATLAB
+
+```matlab
+% proje kökünde:
+run('src/main.m')
+```
+
+> `src/main.m` en başında `if exist('OCTAVE_VERSION','builtin'); pkg load signal; end`
+> bloğu bulunur; aynı dosya MATLAB'de bu blok atlanarak çalışır.
+> Grafikler `print(fig, 'dosya.png', '-dpng', '-r300')` ile kaydedilir (iki ortamda da aynı).
+
+### Giriş sinyali hakkında
+
+`audio/clean_input.wav` mevcut değilse `main.m`, `tools/dsp_generate_demo_audio.m`
+ile deterministik bir test sinyali üretir: 150 → 3000 Hz **Gauss zarflı lineer
+chirp darbesi** (0.15 s'de başlar, 0.30 s sürer). Bu sinyal bilinçli seçilmiştir:
+
+- zaman domeninde 250 ms arayla beliren **yankı kopyaları tek tek seçilebilir**,
+- spektrumu düz olduğu için **tarak dişleri** frekans domeninde bozulmadan görünür.
+
+Kendi ses dosyanızı kullanmak için aynı adla `audio/clean_input.wav` koymanız
+yeterlidir (16 kHz / mono önerilir; stereo okunursa otomatik mono'ya indirilir).
+
+---
+
+## 4. Doğrulama: `dsp_echo_loop()` vs. `filter()`
+
+Açık `for` döngüsü ile yazılan fark denklemi, yerleşik
+`filter(1, [1, zeros(1, N-1), -a], x)` çağrısıyla karşılaştırılır:
+
+| `a` | `max(abs(y_loop - y_filter))` |
+|---|---|
+| 0.6 | `0.000e+00` |
+| 1.1 | `0.000e+00` |
+
+İki yöntem **birebir aynı** sonucu verir.
+
+### Örnek konsol çıktısı
+
+```
+Giris dosyasi : .../audio/clean_input.wav
+fs = 16000 Hz, sure = 2.000 s, ornek sayisi = 32000, tepe = 0.850
+
+Gecikme = 0.250 s -> N = 4000 ornek
+a_stable = 0.6,  a_unstable = 1.1
+
+--- Dogrulama: dsp_echo_loop() vs. filter() ---
+a = 0.6 : max|y_loop - y_filter| = 0.000e+00
+a = 1.1 : max|y_loop - y_filter| = 0.000e+00
+Sonuclar birbirini tutuyor mu? EVET (fark yuvarlama hatasi mertebesinde)
+
+--- Cikis istatistikleri ---
+a = 0.6 : tepe = 0.850  (olcekleme: 1.000), RMS = 0.157
+a = 1.1 : tepe = 1.506, beklenen buyume ~ a^n = 1.949 (n = 7 yanki)
+a = 1.1 : kirpilan ornek orani = 5.27 %
+```
+
+---
+
+## 5. Üretilen Çıktılar
+
+| Dosya | Açıklama |
+|---|---|
+| `outputs/echo_stable_a0.6.wav` | Kararlı sistem çıkışı; tepe 1.0'ı aşarsa güvenli ölçeklenir |
+| `outputs/echo_unstable_a1.1_clipped.wav` | Kararsız çıkışın `max(min(y,1),-1)` ile kırpılmış ham hâli |
+| `outputs/echo_unstable_a1.1_normalized.wav` | `y / max(abs(y))`; büyümeyi duyulabilir kılan sürüm |
+| `outputs/stability_comparison_2d.png` | 3×2 figür: kutup-sıfır, zaman domeni, FFT + tarak detayı |
+| `outputs/hz_surface_3d.png` | Kompleks Z-düzleminde `|H(z)|` yüzeyi ve birim çember kesişimi |
+
+### Görsel notlar
+
+- **Kutup-sıfır diyagramı:** Gerçek gecikmede (`N = 4000`) kutuplar birim çember
+  üzerinde üst üste binip düz bir halka oluşturur. Bu yüzden kutupların **tek tek
+  ayrık** görülebilmesi için **temsili `N_vis = 12`** kullanılmış ve başlıkta
+  `(Temsili N = 12)` olarak belirtilmiştir. Kutup yarıçapı `|a|^{1/N}` figürde yazılıdır.
+- **3B yüzey:** `N_vis = 10`, ızgara `[-1.35, 1.35]²`, `Z = X + jY`.
+  Kutuplardaki sonsuz zirveler `H_mag > 8 → 8` ile sınırlandırılmış; birim çember
+  üzerindeki `|H(e^{jω})|` eğrisi kalın turuncu çizgi olarak yüzeyin üzerine
+  oturtulmuştur. `a = 1.1` durumunda rezonans tepeleri birim çemberin **dışındaki**
+  kutup halkasına denk gelir; bu, kararsızlığın görsel kanıtıdır.
+- **FFT satırı:** 0–4000 Hz arası tek taraflı genlik spektrumu çizilir. 250 ms'lik
+  gecikmede tarak aralığı 4 Hz olduğundan (frekans çözünürlüğü `fs/L = 0.5 Hz`)
+  dişler tüm bantta seçilemez; bu nedenle girişin en güçlü bileşeni etrafında
+  ±50 Hz'lik, **yerel maksimuma göre normalize edilmiş** bir yakınlaştırma
+  penceresi (inset) eklenmiştir.
+
+---
+
+## 6. Lisans
+
+MIT — ayrıntılar için [LICENSE](LICENSE).
