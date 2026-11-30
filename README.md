@@ -28,6 +28,8 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 │   └── plot_3d_surface.m                   # Kompleks Z-düzleminde |H(z)| yüzeyi + birim çember
 ├── tools/
 │   └── dsp_generate_demo_audio.m           # clean_input.wav yoksa deterministik demo sinyali üretir
+├── tests/
+│   └── run_tests.m                         # 7 otomatik doğrulama testi (T1–T7)
 └── outputs/
     ├── echo_stable_a0.6.wav
     ├── echo_unstable_a1.1_clipped.wav
@@ -149,6 +151,40 @@ run('src/main.m')
 > `src/main.m` en başında `if exist('OCTAVE_VERSION','builtin'); pkg load signal; end`
 > bloğu bulunur; aynı dosya MATLAB'de bu blok atlanarak çalışır.
 > Grafikler `print(fig, 'dosya.png', '-dpng', '-r300')` ile kaydedilir (iki ortamda da aynı).
+
+### Testler
+
+`tests/run_tests.m` yedi otomatik kontrol yapar (T1–T7): açık döngü çıkışının
+`filter()` ile eşitliği, `N = 1` özel durumu, kutup yarıçapının `|a|^(1/N)` olması,
+kararlılık sınırı, hatalı girişlerin yakalanması ve üretilen WAV/PNG dosyalarının
+geçerliliği.
+
+```bash
+# proje kökünde
+octave --eval "addpath('tests'); run_tests"
+
+# herhangi bir dizinden
+octave --eval "run('/tam/yol/tests/run_tests.m')"
+```
+
+Beklenen çıktı:
+
+```
+=== IIR Yanki Sistemi - Testler ===
+[GECTI] T1  dsp_echo_loop == filter            max fark = 0.000e+00
+[GECTI] T2  N = 1 (tek ornek gecikme)          max fark = 0.000e+00
+[GECTI] T3  kutup yaricapi = |a|^(1/N)         max hata = 2.665e-15
+[GECTI] T4  a<1 kararli / a>1 kararsiz         max|p|: 0.9583 / 1.0080
+[GECTI] T5  hatali girisler hata veriyor       4/4 durum yakalandi
+[GECTI] T6  3 WAV ciktisi (16 kHz, 2 s)        tamam
+[GECTI] T7  2 PNG figuru (> 30 KB)             tamam
+----------------------------------
+Gecen: 7  |  Kalan: 0
+SONUC: TUM TESTLER GECTI
+```
+
+> T6 ve T7, `outputs/` klasöründeki dosyaları denetler; testlerden önce `main.m`
+> en az bir kez çalıştırılmış olmalıdır.
 
 ### Giriş sinyali hakkında
 
