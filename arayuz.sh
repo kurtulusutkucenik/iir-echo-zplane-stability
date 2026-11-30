@@ -28,7 +28,7 @@ Exec=bash \"$KOK/arayuz.sh\"
 Path=$KOK
 Icon=octave
 Terminal=false
-Categories=Education;Math;Development;"
+Categories=Education;"
     for d in "$HOME/Masaüstü" "$HOME/Desktop" "$HOME/.local/share/applications"; do
         [ -d "$d" ] || continue
         printf '%s\n' "$ICERIK" > "$d/octave-iir-yanki.desktop"
