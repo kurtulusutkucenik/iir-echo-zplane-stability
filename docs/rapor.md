@@ -220,6 +220,11 @@ Aynı testler her `push` ve `pull_request` olayında **GitHub Actions** üzerind
 Bir test kalırsa `exit(1)` ile iş başarısız olur, rozet kırmızıya döner; test
 özeti job summary'ye, üretilen dosyalar artifact olarak 14 gün saklanır.
 
+Test dosyasından **bağımsız** ikinci bir doğrulama daha vardır:
+`tools/kontrol_elle.m` fark denklemini `filter`, kutupları `roots`, frekans
+yanıtını `freqz` ile yeniden hesaplar ve C1–C5 kontrollerini raporlar
+(`addpath('tools'); kontrol_elle` → `5/5 ELLE KONTROL GECTI`).
+
 ---
 
 ## 8. Sonuç
@@ -258,7 +263,8 @@ src/plot_2d_analysis.m     3x2 figür: kutup-sıfır / zaman / FFT
 src/plot_3d_surface.m      |H(z)| yüzeyi + birim çember kesişimi
 src/plot_stability_map.m   |a| taraması: kararlılık sınırı
 src/main.m                 ana betik (uçtan uca akış)
-tools/                     demo ses üretimi
+tools/dsp_generate_demo_audio.m  demo chirp giriş sinyali
+tools/kontrol_elle.m       C1–C5: testlerden bağımsız elle teori doğrulaması
 tests/run_tests.m          T1–T8 otomatik testler
 outputs/                   3 WAV + 3 PNG
 run.sh                     dizinden bağımsız çalıştırıcı

@@ -41,7 +41,8 @@ figürler tek dosyada.
 │   ├── plot_3d_surface.m                   # Kompleks Z-düzleminde |H(z)| yüzeyi + birim çember
 │   └── plot_stability_map.m                # |a| taraması: kararlılık sınırı (a = 1)
 ├── tools/
-│   └── dsp_generate_demo_audio.m           # clean_input.wav yoksa deterministik demo sinyali üretir
+│   ├── dsp_generate_demo_audio.m           # clean_input.wav yoksa deterministik demo sinyali üretir
+│   └── kontrol_elle.m                      # Testlerden bağımsız 5 elle teori kontrolü (C1–C5)
 ├── tests/
 │   └── run_tests.m                         # 8 otomatik doğrulama testi (T1–T8)
 └── outputs/
@@ -156,6 +157,9 @@ octave --persist src/main.m
 bash run.sh
 ```
 
+> `run.sh` betiği bitirdikten sonra Octave oturumu **açık kalır** (`--persist`);
+> kabuk komutlarına dönmek için `exit` yazın.
+
 ### MATLAB
 
 ```matlab
@@ -232,6 +236,38 @@ SONUC: TUM TESTLER GECTI
 ardından T1–T8 testlerini koşar. Testlerden biri kalırsa iş kırmızı olur; test
 özeti **Actions → testler → Summary** sekmesine yazılır, üretilen WAV/PNG
 dosyaları ise artifact olarak saklanır (14 gün).
+
+### Elle kontrol (testlerden bağımsız)
+
+`tests/run_tests.m` projenin kendi iç tutarlılığını denetler. Teoriyi bir de
+**başka fonksiyonlarla** (`filter`, `roots`, `freqz`) doğrulamak için:
+
+```bash
+# proje kökünde
+octave --no-gui --quiet --eval "addpath('tools'); kontrol_elle"
+```
+
+Beklenen çıktı:
+
+```
+=== Elle Kontrol (test dosyasindan bagimsiz) ===
+[GECTI] C1  dongu == filter()            max fark = 0.000e+00
+[GECTI] C2  max|p| == |a|^(1/N)          max|p| = 0.999350, |a|^(1/N) = 0.999350
+[GECTI] C3  h[mN] == a^m                 h[mN] = [1 0.85 0.7225 0.6141 0.522]
+[GECTI] C4  |H(0)|, |H(fs/2N)| teori     6.667 / 0.541  (teori 6.667 / 0.541)
+[GECTI] C5  a=1 -> y[100] = 10           y[100] = 10.0
+----------------------------------
+Gecen: 5  |  Kalan: 0
+SONUC: 5/5 ELLE KONTROL GECTI
+```
+
+| Kontrol | Ne kanıtlar |
+|---|---|
+| C1 | `y[n] = x[n] + a·y[n-N]` fark denklemi, `filter(1, [1 0…0 -a], x)` ile birebir aynı sonucu verir |
+| C2 | kutupların yarıçapı tam olarak `\|a\|^{1/N}`; kararlılık sınırı `\|a\| = 1` |
+| C3 | dürtü yanıtı yalnızca `N`'nin katlarında (`mN`) sıfırdan farklı, genliği `a^m` |
+| C4 | tarak filtresi: DC'de `1/(1-a)` kazanç, `f_s/(2N)`'de `1/(1+a)` çukur |
+| C5 | `a = 1` marjinal durum: basamak girişte `y[n] = ⌊n/N⌋ + 1`, yani sınırlı değil, doğrusal büyür |
 
 ### Giriş sinyali hakkında
 
