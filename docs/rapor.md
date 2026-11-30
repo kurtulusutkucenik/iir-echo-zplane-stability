@@ -207,7 +207,7 @@ run('src/main.m')
 |---|---|---|
 | T1 | `dsp_echo_loop()` = `filter()` | `0.000e+00` |
 | T2 | `N = 1` özel durumu | `0.000e+00` |
-| T3 | kutup yarıçapı `= \|a\|^{1/N}` | hata `2.665e-15` |
+| T3 | kutup yarıçapı `= \|a\|^{1/N}` | hata `~2.7e-15` (CI'de `1.8e-15`) |
 | T4 | `a < 1` kararlı, `a > 1` kararsız | `\|p\|`: `0.9583` / `1.0080` |
 | T5 | hatalı girişlerin reddi | `4/4` |
 | T6 | 3 WAV çıktısı (16 kHz, 2 s) | tamam |

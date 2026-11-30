@@ -224,6 +224,8 @@ SONUC: TUM TESTLER GECTI
 
 > T6 ve T7, `outputs/` klasöründeki dosyaları denetler; testlerden önce `main.m`
 > en az bir kez çalıştırılmış olmalıdır.
+> T3'teki hata değeri kayan nokta ayrıntısıdır; Octave/MATLAB sürümüne göre
+> değişir (ör. GitHub CI'de `1.776e-15`), `1e-12`'nin altında olması yeterlidir.
 
 **Otomatik doğrulama (CI):** `.github/workflows/tests.yml`, her `push` ve
 `pull_request` olayında Ubuntu + Octave ortamında `src/main.m`'i çalıştırır,
