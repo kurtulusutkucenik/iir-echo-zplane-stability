@@ -12,7 +12,7 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 figürler tek dosyada. **PDF:** [`docs/rapor.pdf`](docs/rapor.pdf) (6 sayfa, A4)
 **Octave'a yeni misiniz?** [`docs/octave-hizli-basvuru.md`](docs/octave-hizli-basvuru.md)
 — istem karışıklığı (`octave:1>` vs `$`), temel komutlar, mini alıştırma.
-**PDF:** [`docs/octave-hizli-basvuru.pdf`](docs/octave-hizli-basvuru.pdf) (4 sayfa, A4)
+**PDF:** [`docs/octave-hizli-basvuru.pdf`](docs/octave-hizli-basvuru.pdf) (5 sayfa, A4)
 
 > **`.md` dosyaları nasıl okunur?** Masaüstünde markdown için kayıtlı bir
 > görüntüleyici yoksa `xdg-open` dosyayı LibreOffice Writer'da açabilir (düz metin
@@ -36,6 +36,7 @@ figürler tek dosyada. **PDF:** [`docs/rapor.pdf`](docs/rapor.pdf) (6 sayfa, A4)
 ├── README.md
 ├── LICENSE
 ├── run.sh                                  # Hangi dizinden olursa olsun projeyi çalıştırır
+├── arayuz.sh                               # Octave'ın grafik arayüzünü (MATLAB benzeri) proje kökünde açar
 ├── .github/
 │   └── workflows/
 │       └── tests.yml                       # GitHub Actions: her push'ta main.m + T1–T8
@@ -43,7 +44,7 @@ figürler tek dosyada. **PDF:** [`docs/rapor.pdf`](docs/rapor.pdf) (6 sayfa, A4)
 │   ├── rapor.md                            # Teslim raporu (tek dosya, okunur özet)
 │   ├── rapor.pdf                           # Aynı raporun PDF sürümü (6 sayfa, A4)
 │   ├── octave-hizli-basvuru.md             # Octave'a yeni başlayanlar için kılavuz
-│   └── octave-hizli-basvuru.pdf            # Kılavuzun PDF sürümü (4 sayfa, A4)
+│   └── octave-hizli-basvuru.pdf            # Kılavuzun PDF sürümü (5 sayfa, A4)
 ├── audio/
 │   └── clean_input.wav                     # 16 kHz, mono, 2 s giriş sinyali
 ├── src/
@@ -175,6 +176,26 @@ bash run.sh
 > kabuk komutlarına dönmek için `exit` yazın.
 > Octave'ı ilk kez kullanıyorsanız: [`docs/octave-hizli-basvuru.md`](docs/octave-hizli-basvuru.md).
 
+### Grafik arayüz (MATLAB benzeri pencere)
+
+Terminal hiç istemiyorsanız Octave'ın **kendi grafik arayüzü** var (Command
+Window + Workspace + File Browser + Editor + Command History):
+
+```bash
+bash arayuz.sh            # proje kökünde arayüz açılır
+# veya herhangi bir klasörde:
+octave --gui
+```
+
+Arayüz açıldığında **Command Window**'a şunu yazın:
+
+```matlab
+run('src/main.m')
+```
+
+Figürler ayrı pencerelerde açılır (yakınlaştırma / veri ipucu / Save as).
+Masaüstüne çift tıklanabilir kısayol koymak için bir kez: `bash arayuz.sh --kisayol`.
+
 ### MATLAB
 
 ```matlab
@@ -287,7 +308,7 @@ SONUC: 5/5 ELLE KONTROL GECTI
 ### Belgeleri PDF'e çevirme
 
 `docs/*.md` dosyalarının okunur PDF sürümleri depoda hazır
-(`docs/rapor.pdf` — 6 sayfa, `docs/octave-hizli-basvuru.pdf` — 4 sayfa, A4).
+(`docs/rapor.pdf` — 6 sayfa, `docs/octave-hizli-basvuru.pdf` — 5 sayfa, A4).
 Markdown'ı güncelledikten sonra yeniden üretmek için:
 
 ```bash

@@ -189,6 +189,7 @@ cfg.delay_sec = 0.125;   % N = round(0.125 * 16000) = 2000
 
 ```bash
 bash run.sh                       # herhangi bir dizinden
+bash arayuz.sh                    # grafik arayüz (MATLAB benzeri pencereler)
 octave --eval "addpath('src','tests'); run_tests"
 ```
 
@@ -269,10 +270,11 @@ tests/run_tests.m          T1–T8 otomatik testler
 tools/build_pdf.sh         docs/*.md -> docs/*.pdf (pandoc + chromium)
 outputs/                   3 WAV + 3 PNG
 run.sh                     dizinden bağımsız çalıştırıcı
+arayuz.sh                  Octave grafik arayüzünü (MATLAB benzeri) açar
 .github/workflows/tests.yml  CI: her push'ta main.m + T1–T8
 docs/rapor.md              bu rapor
 docs/rapor.pdf             bu raporun PDF sürümü (6 sayfa, A4)
 docs/octave-hizli-basvuru.md  Octave kullanım kılavuzu (yeni başlayanlar)
-docs/octave-hizli-basvuru.pdf aynı kılavuzun PDF sürümü (4 sayfa, A4)
+docs/octave-hizli-basvuru.pdf aynı kılavuzun PDF sürümü (5 sayfa, A4)
 ```
 

@@ -5,7 +5,7 @@ tek başına çalıştırıp doğrulayabilecek kadar bilgi verir.
 (Octave = MATLAB ile aynı dili konuşan, ücretsiz ve açık kaynak program.)
 
 Bu belgenin **PDF sürümü** de depoda: `docs/octave-hizli-basvuru.pdf`
-(4 sayfa, A4 — çift tıklayıp açabilirsiniz). `.md` dosyasını açan bir
+(5 sayfa, A4 — çift tıklayıp açabilirsiniz). `.md` dosyasını açan bir
 görüntüleyici kayıtlı değilse `xdg-open` onu düz metin olarak açabilir;
 o durumda PDF'i ya da GitHub'daki biçimli sayfayı kullanın.
 
@@ -52,11 +52,40 @@ octave:4> exit
 - İstem `octave:1>`, `octave:2>`… diye numaralanır.
 - Çıkmak için: `exit` (veya `quit`, veya `Ctrl-D`).
 
-### d) Grafik arayüz (masaüstünde)
+### d) Grafik arayüz (masaüstünde — MATLAB'a en çok benzeyen yol)
 
 ```bash
-octave --gui
+bash arayuz.sh      # proje kökünde: arayüzü doğrudan proje klasöründe açar
+octave --gui        # herhangi bir klasörde: sadece arayüzü açar
 ```
+
+Açılan pencerede beş bölme vardır:
+
+| Bölme | Ne işe yarar |
+|---|---|
+| **Command Window** | Komut yazdığın yer — `octave:1>` isteminin pencere hâli |
+| **Workspace** | Değişkenler (`a`, `N`, `x`, `y`…) değerleriyle listelenir |
+| **File Browser** | Dosya gezgini; `.m` dosyasına çift tıkla → **Editör**'de açılır |
+| **Editor** | `.m` dosyalarını renklendirir; `F5` ile çalıştırır, satır başına kesme noktası koyabilirsin |
+| **Command History** | Önceki komutlar; çift tıkla → tekrar çalışır |
+
+Projeyi **arayüzden** çalıştırmak için Command Window'a tek satır yaz:
+
+```matlab
+run('src/main.m')       % tüm analiz çalışır, figürler ayrı pencerelerde açılır
+```
+
+Figür penceresinin araç çubuğundan yakınlaştırma, kaydırma, veri ipucu (data
+cursor) ve "Save as" yapabilirsin — PNG'ler ayrıca `outputs/` klasörüne zaten
+kaydedilir. Masaüstüne **çift tıklanabilir kısayol** koymak için (bir kez):
+
+```bash
+bash arayuz.sh --kisayol
+```
+
+> Bu pencere de bir Octave oturumudur: `run(...)`, `2+3`, `exit` çalışır; ama
+> `bash run.sh` gibi **kabuk komutları çalışmaz**. Kabuk komutu gerekiyorsa
+> başına `!` koy: `!ls outputs` — ya da normal bir terminal penceresi aç.
 
 ---
 
