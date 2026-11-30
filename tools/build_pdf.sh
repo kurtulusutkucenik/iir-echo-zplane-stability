@@ -18,8 +18,10 @@ cat > "$TMP/stil.css" <<'CSS'
 header#title-block-header { display: none; }   /* baslik yalnizca belgenin kendi H1'inde */
 body { font-family: "DejaVu Sans", sans-serif; font-size: 10.5pt; line-height: 1.45; color: #111; }
 h1 { font-size: 20pt; border-bottom: 2px solid #333; padding-bottom: 4px; }
-h2 { font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #bbb; }
-h3 { font-size: 11.5pt; margin-top: 12px; }
+h2 { font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #bbb;
+     break-after: avoid; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin-top: 12px;
+     break-after: avoid; page-break-after: avoid; }
 code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; background: #f2f2f2; padding: 0 2px; }
 pre { background: #f6f6f6; border: 1px solid #ddd; border-left: 3px solid #666;
       padding: 6px 8px; font-size: 8.6pt; line-height: 1.3; page-break-inside: avoid; }

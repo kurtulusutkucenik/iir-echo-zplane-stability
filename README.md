@@ -9,7 +9,7 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 **3B |H(z)| yüzeyi** bu projede birlikte incelenir.
 
 **Teslim raporu:** [`docs/rapor.md`](docs/rapor.md) — denklemler, ölçümler ve
-figürler tek dosyada. **PDF:** [`docs/rapor.pdf`](docs/rapor.pdf) (6 sayfa, A4)
+figürler tek dosyada. **PDF:** [`docs/rapor.pdf`](docs/rapor.pdf) (7 sayfa, A4)
 **Octave'a yeni misiniz?** [`docs/octave-hizli-basvuru.md`](docs/octave-hizli-basvuru.md)
 — istem karışıklığı (`octave:1>` vs `$`), temel komutlar, mini alıştırma.
 **PDF:** [`docs/octave-hizli-basvuru.pdf`](docs/octave-hizli-basvuru.pdf) (5 sayfa, A4)
@@ -42,7 +42,7 @@ figürler tek dosyada. **PDF:** [`docs/rapor.pdf`](docs/rapor.pdf) (6 sayfa, A4)
 │       └── tests.yml                       # GitHub Actions: her push'ta main.m + T1–T8
 ├── docs/
 │   ├── rapor.md                            # Teslim raporu (tek dosya, okunur özet)
-│   ├── rapor.pdf                           # Aynı raporun PDF sürümü (6 sayfa, A4)
+│   ├── rapor.pdf                           # Aynı raporun PDF sürümü (7 sayfa, A4)
 │   ├── octave-hizli-basvuru.md             # Octave'a yeni başlayanlar için kılavuz
 │   └── octave-hizli-basvuru.pdf            # Kılavuzun PDF sürümü (5 sayfa, A4)
 ├── audio/
@@ -308,7 +308,7 @@ SONUC: 5/5 ELLE KONTROL GECTI
 ### Belgeleri PDF'e çevirme
 
 `docs/*.md` dosyalarının okunur PDF sürümleri depoda hazır
-(`docs/rapor.pdf` — 6 sayfa, `docs/octave-hizli-basvuru.pdf` — 5 sayfa, A4).
+(`docs/rapor.pdf` — 7 sayfa, `docs/octave-hizli-basvuru.pdf` — 5 sayfa, A4).
 Markdown'ı güncelledikten sonra yeniden üretmek için:
 
 ```bash

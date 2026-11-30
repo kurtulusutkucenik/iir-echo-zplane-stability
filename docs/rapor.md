@@ -134,8 +134,6 @@ Kararsız çıkış iki biçimde dinlenebilir hâle getirilir: **kırpılmış**
 
 ### 5.1 Kutup-sıfır, zaman domeni ve FFT — 3×2 karşılaştırma
 
-![3x2 karsilastirma: kutup-sifir diyagrami, zaman domeni ve FFT spektrumu](../outputs/stability_comparison_2d.png)
-
 - **Kutup-sıfır:** `a = 0.6` kutupları birim çemberin içinde, `a = 1.1`
   kutupları dışında; başlıkta temsili gecikme ve yarıçap yazılıdır
   (`N = 12, r = 0.9583` / `1.0080`).
@@ -144,9 +142,9 @@ Kararsız çıkış iki biçimde dinlenebilir hâle getirilir: **kırpılmış**
 - **FFT:** 4 Hz aralıklı tarak dişleri + en güçlü bileşen etrafında ±50 Hz
   normalize yakınlaştırma.
 
-### 5.2 Kompleks Z-düzleminde `|H(z)|` yüzeyi
+![3x2 karsilastirma: kutup-sifir diyagrami, zaman domeni ve FFT spektrumu](../outputs/stability_comparison_2d.png)
 
-![Z-duzleminde |H(z)| yuzeyi (a = 0.6 ve a = 1.1)](../outputs/hz_surface_3d.png)
+### 5.2 Kompleks Z-düzleminde `|H(z)|` yüzeyi
 
 `N_vis = 10`, ızgara `[-1.35, 1.35]²`. Kutuplardaki sonsuz zirveler
 `|H| ≤ 8` ile sınırlandırılmıştır. Birim çember üzerindeki `|H(e^{j\omega})|`
@@ -154,9 +152,9 @@ eğrisi kalın turuncu çizgi olarak yüzeye oturtulmuştur: `a = 1.1` durumunda
 rezonans tepeleri birim çemberin **dışında** kalan kutup halkasına denk gelir —
 kararsızlığın görsel kanıtı.
 
-### 5.3 Kararlılık haritası (`|a|` taraması)
+![Z-duzleminde |H(z)| yuzeyi (a = 0.6 ve a = 1.1)](../outputs/hz_surface_3d.png)
 
-![|a| taramasiyla kararlilik haritasi](../outputs/stability_map.png)
+### 5.3 Kararlılık haritası (`|a|` taraması)
 
 - **Sol panel:** `|a|` 0.05–1.30 arasında 250 noktada taranır; `|a|^{1/N} - 1`
   sapması ppm cinsinden çizilir. Eğri **`a = 1`'de sıfırı geçer**: kutuplar tam
@@ -164,6 +162,8 @@ kararsızlığın görsel kanıtı.
 - **Orta panel:** `a^{n}` yankı genliği (log ölçek) — sönümlü / marjinal / büyüyen.
 - **Sağ panel:** temsili `N = 12` için kutup halkaları ve `r = 0.9583 / 1.0000 /
   1.0080` farkını gösteren yakınlaştırma penceresi.
+
+![|a| taramasiyla kararlilik haritasi](../outputs/stability_map.png)
 
 ---
 
@@ -274,7 +274,7 @@ run.sh                     dizinden bağımsız çalıştırıcı
 arayuz.sh                  Octave grafik arayüzünü (MATLAB benzeri) açar
 .github/workflows/tests.yml  CI: her push'ta main.m + T1–T8
 docs/rapor.md              bu rapor
-docs/rapor.pdf             bu raporun PDF sürümü (6 sayfa, A4)
+docs/rapor.pdf             bu raporun PDF sürümü (7 sayfa, A4)
 docs/octave-hizli-basvuru.md  Octave kullanım kılavuzu (yeni başlayanlar)
 docs/octave-hizli-basvuru.pdf aynı kılavuzun PDF sürümü (5 sayfa, A4)
 ```
