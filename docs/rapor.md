@@ -270,5 +270,6 @@ outputs/                   3 WAV + 3 PNG
 run.sh                     dizinden bağımsız çalıştırıcı
 .github/workflows/tests.yml  CI: her push'ta main.m + T1–T8
 docs/rapor.md              bu rapor
+docs/octave-hizli-basvuru.md  Octave kullanım kılavuzu (yeni başlayanlar)
 ```
 

@@ -10,6 +10,8 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 
 **Teslim raporu:** [`docs/rapor.md`](docs/rapor.md) — denklemler, ölçümler ve
 figürler tek dosyada.
+**Octave'a yeni misiniz?** [`docs/octave-hizli-basvuru.md`](docs/octave-hizli-basvuru.md)
+— istem karışıklığı (`octave:1>` vs `$`), temel komutlar, mini alıştırma.
 
 ![2D karşılaştırma](outputs/stability_comparison_2d.png)
 
@@ -30,7 +32,8 @@ figürler tek dosyada.
 │   └── workflows/
 │       └── tests.yml                       # GitHub Actions: her push'ta main.m + T1–T8
 ├── docs/
-│   └── rapor.md                            # Teslim raporu (tek dosya, okunur özet)
+│   ├── rapor.md                            # Teslim raporu (tek dosya, okunur özet)
+│   └── octave-hizli-basvuru.md             # Octave'a yeni başlayanlar için kılavuz
 ├── audio/
 │   └── clean_input.wav                     # 16 kHz, mono, 2 s giriş sinyali
 ├── src/
@@ -159,6 +162,7 @@ bash run.sh
 
 > `run.sh` betiği bitirdikten sonra Octave oturumu **açık kalır** (`--persist`);
 > kabuk komutlarına dönmek için `exit` yazın.
+> Octave'ı ilk kez kullanıyorsanız: [`docs/octave-hizli-basvuru.md`](docs/octave-hizli-basvuru.md).
 
 ### MATLAB
 
