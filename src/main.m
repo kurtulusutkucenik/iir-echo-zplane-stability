@@ -107,9 +107,14 @@ fig_3d_file = fullfile(out_dir, 'hz_surface_3d.png');
 plot_3d_surface([a_stable a_unstable], fig_3d_file);
 fprintf('[KAYIT] %s\n', fig_3d_file);
 
-%% 8) Ozet
+%% 8) Kararlilik haritasi (|a| taramasi)
+fig_map_file = fullfile(out_dir, 'stability_map.png');
+plot_stability_map(N, fig_map_file);
+fprintf('[KAYIT] %s\n', fig_map_file);
+
+%% 9) Ozet
 fprintf('\n--- Uretilen dosyalar (outputs/) ---\n');
-out_list = {file_s, file_clip, file_norm, fig_2d_file, fig_3d_file};
+out_list = {file_s, file_clip, file_norm, fig_2d_file, fig_3d_file, fig_map_file};
 for k = 1:numel(out_list)
     d = dir(out_list{k});
     if isempty(d)

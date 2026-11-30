@@ -10,6 +10,8 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 
 ![3D |H(z)| yüzeyi](outputs/hz_surface_3d.png)
 
+![Kararlılık haritası](outputs/stability_map.png)
+
 ---
 
 ## 1. Dosya Yapısı
@@ -25,7 +27,8 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
 │   ├── main.m                              # Ana betik (ses üretir, doğrular, grafikleri kaydeder)
 │   ├── dsp_echo_loop.m                     # Fark denklemi – açık for döngüsü
 │   ├── plot_2d_analysis.m                  # 3x2 karşılaştırma figürü (kutup-sıfır / zaman / FFT)
-│   └── plot_3d_surface.m                   # Kompleks Z-düzleminde |H(z)| yüzeyi + birim çember
+│   ├── plot_3d_surface.m                   # Kompleks Z-düzleminde |H(z)| yüzeyi + birim çember
+│   └── plot_stability_map.m                # |a| taraması: kararlılık sınırı (a = 1)
 ├── tools/
 │   └── dsp_generate_demo_audio.m           # clean_input.wav yoksa deterministik demo sinyali üretir
 ├── tests/
@@ -35,7 +38,8 @@ sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davran
     ├── echo_unstable_a1.1_clipped.wav
     ├── echo_unstable_a1.1_normalized.wav
     ├── stability_comparison_2d.png
-    └── hz_surface_3d.png
+    ├── hz_surface_3d.png
+    └── stability_map.png
 ```
 
 ---
@@ -177,7 +181,7 @@ Beklenen çıktı:
 [GECTI] T4  a<1 kararli / a>1 kararsiz         max|p|: 0.9583 / 1.0080
 [GECTI] T5  hatali girisler hata veriyor       4/4 durum yakalandi
 [GECTI] T6  3 WAV ciktisi (16 kHz, 2 s)        tamam
-[GECTI] T7  2 PNG figuru (> 30 KB)             tamam
+[GECTI] T7  3 PNG figuru (> 30 KB)             tamam
 ----------------------------------
 Gecen: 7  |  Kalan: 0
 SONUC: TUM TESTLER GECTI
@@ -243,6 +247,7 @@ a = 1.1 : kirpilan ornek orani = 5.27 %
 | `outputs/echo_unstable_a1.1_normalized.wav` | `y / max(abs(y))`; büyümeyi duyulabilir kılan sürüm |
 | `outputs/stability_comparison_2d.png` | 3×2 figür: kutup-sıfır, zaman domeni, FFT + tarak detayı |
 | `outputs/hz_surface_3d.png` | Kompleks Z-düzleminde `|H(z)|` yüzeyi ve birim çember kesişimi |
+| `outputs/stability_map.png` | `|a|` taraması: kutup yarıçapı sapması (ppm), `a^n` büyümesi, kutup halkaları |
 
 ### Görsel notlar
 
@@ -260,6 +265,13 @@ a = 1.1 : kirpilan ornek orani = 5.27 %
   dişler tüm bantta seçilemez; bu nedenle girişin en güçlü bileşeni etrafında
   ±50 Hz'lik, **yerel maksimuma göre normalize edilmiş** bir yakınlaştırma
   penceresi (inset) eklenmiştir.
+> Kutupların birim çembere uzaklığı `|a|^{1/N}` ile belirlenir; `N = 4000` için bu fark
+> 1'e çok yakın olduğundan (ppm mertebesinde) ayrı bir çizimde gösterilir.
+- **Kararlılık haritası:** `|a|` 0.05–1.30 arasında 250 noktada taranır. Sol panel
+  `|a|^{1/N} - 1` sapmasını ppm cinsinden çizer ve eğri **`a = 1`'de sıfırı geçer**
+  (kutuplar birim çembere girer/çıkar). Orta panel `a^n` büyümesini (sönümlü / marjinal /
+  büyüyen) log ölçekte verir. Sağ panel temsili `N = 12` için kutup halkalarını ve
+  %1'lik farkı gösteren yakınlaştırma penceresini içerir.
 
 ---
 

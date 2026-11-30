@@ -104,7 +104,8 @@ function ok = run_tests()
                           e6 == 0, yorum(e6, ' -> once main.m calistirin'));
 
   % ---- T7: uretilen PNG figurleri ----
-  pngs = {'stability_comparison_2d.png', 'hz_surface_3d.png'};
+  pngs = {'stability_comparison_2d.png', 'hz_surface_3d.png', ...
+          'stability_map.png'};
   e7 = 0;
   for k = 1:numel(pngs)
     d = dir(fullfile(root, 'outputs', pngs{k}));
@@ -114,7 +115,7 @@ function ok = run_tests()
     end
     e7 = max(e7, double(d(1).bytes < 30000));
   end
-  [n_ok, n_kalan] = rapor(n_ok, n_kalan, 'T7  2 PNG figuru (> 30 KB)', ...
+  [n_ok, n_kalan] = rapor(n_ok, n_kalan, 'T7  3 PNG figuru (> 30 KB)', ...
                           e7 == 0, yorum(e7, ' -> once main.m calistirin'));
 
   % ---- ozet ----
