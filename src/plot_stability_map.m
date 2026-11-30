@@ -1,13 +1,6 @@
 function fig = plot_stability_map(N, out_png)
 %PLOT_STABILITY_MAP  |a| taramasi ile kararlilik sinirini gosterir.
-%
-%   fig = plot_stability_map(N, out_png)
-%
-%   Panel 1: kutup yaricapi sapmasi (|a|^(1/N) - 1) [ppm] -> a = 1'de sifir gecisi
-%   Panel 2: n. yanki tepe genligi (teori) a^n, log olcekte
-%   Panel 3: temsili N = 12 icin kutup halkalari (a = 0.6 / 1.0 / 1.1)
-%
-%   N verilmezse 4000 (250 ms @ 16 kHz) kullanilir.
+%   Panel 1: kutup yaricapi sapmasi [ppm] | Panel 2: a^n (log) | Panel 3: kutup halkalari
 
   if nargin < 1 || isempty(N)
     N = 4000;
@@ -16,14 +9,14 @@ function fig = plot_stability_map(N, out_png)
     out_png = '';
   end
 
-  a_sweep = linspace(0.05, 1.30, 250);   % taranan kazanc degerleri
+  a_sweep = linspace(0.05, 1.30, 250);   % taranan kazanc
   N_vis   = 12;                          % panel 3 icin temsili gecikme
 
-  fig = figure('Visible', 'off', 'Color', 'w', 'Position', [60 120 1320 400]);
+  fig = figure('Visible', 'off', 'Color', 'w', 'Position', [60 120 1040 380]);
   set(fig, 'Name', 'Kararlilik Haritasi', 'NumberTitle', 'off');
 
-  %% Panel 1: kutup yaricapi - birim cembere uzaklik
-  subplot(1, 3, 1);
+  % --- Panel 1: |a|^(1/N) - 1, a = 1'de sifir gecisi
+  axes('Position', [0.06 0.18 0.25 0.68]);
   dev_ppm = (a_sweep.^(1/N) - 1) * 1e6;
   plot(a_sweep, dev_ppm, 'LineWidth', 2.0, 'Color', [0.00 0.35 0.85]);
   hold on;
@@ -34,15 +27,15 @@ function fig = plot_stability_map(N, out_png)
   xlim([a_sweep(1) a_sweep(end)]);
   grid on;
   box on;
+  set(gca, 'FontSize', 9);
   xlabel('|a|');
-  ylabel('|a|^{1/N} - 1   [ppm]');
+  ylabel('|a|^(1/N) - 1   [ppm]');
   title(sprintf('Kutup yaricapi sapmasi (N = %d)', N));
-  text(1.03, 0.82*yl(2), 'a = 1', ...
-       'Color', [0.85 0.10 0.10], 'FontSize', 8, 'Rotation', 90, ...
-       'VerticalAlignment', 'middle');
+  text(1.04, 0.80*yl(2), 'a = 1', 'Color', [0.85 0.10 0.10], ...
+       'FontSize', 8, 'Rotation', 90, 'VerticalAlignment', 'middle');
 
-  %% Panel 2: yanki tepe genligi (teori): a^n
-  subplot(1, 3, 2);
+  % --- Panel 2: n. yanki tepe genligi (teori)
+  axes('Position', [0.375 0.18 0.25 0.68]);
   n_echo = 0:7;
   a_demo = [0.85 1.00 1.10];
   col    = {[0.00 0.45 0.75], [0.20 0.20 0.20], [0.85 0.10 0.10]};
@@ -53,16 +46,17 @@ function fig = plot_stability_map(N, out_png)
   end
   grid on;
   box on;
+  set(gca, 'FontSize', 9, 'YTick', [0.25 0.5 1 2 3]);
   xlim([0 n_echo(end)]);
   ylim([0.25 3.0]);
   xlabel('yanki indeksi  n');
   ylabel('teorik tepe genligi  a^n');
   title('Yanki genligi: sonumlu / marjinal / buyuyen');
   legend(arrayfun(@(v) sprintf('a = %.2f', v), a_demo, 'UniformOutput', false), ...
-         'Location', 'east');
+         'Location', 'northwest');
 
-  %% Panel 3: temsili N = 12 icin kutup halkalari
-  subplot(1, 3, 3);
+  % --- Panel 3: temsili N icin kutup halkalari (+ yakinlastirma)
+  axes('Position', [0.69 0.28 0.24 0.56]);
   theta = linspace(0, 2*pi, 400);
   plot(cos(theta), sin(theta), 'k--', 'LineWidth', 1.2);
   hold on;
@@ -77,6 +71,7 @@ function fig = plot_stability_map(N, out_png)
   axis square;
   grid on;
   box on;
+  set(gca, 'FontSize', 9);
   xlabel('Re\{z\}');
   ylabel('Im\{z\}');
   title(sprintf('Kutup halkalari (temsili N = %d)', N_vis));
@@ -84,10 +79,10 @@ function fig = plot_stability_map(N, out_png)
          a_halka, 'UniformOutput', false), ...
          'Location', 'southoutside', 'Orientation', 'horizontal');
 
-  % Halkalar arasindaki ~%1'lik farki gostermek icin yakinlastirma penceresi
+  % halkalar arasindaki ~%1'lik fark: yakinlastirma penceresi
   p  = get(gca, 'Position');
-  ax_in = axes('Position', [p(1) + 0.34*p(3), p(2) + 0.12*p(4), ...
-                            0.44*p(3), 0.42*p(4)], 'Color', 'w'); %#ok<NASGU>
+  axes('Position', [p(1) + 0.30*p(3), p(2) + 0.28*p(4), ...
+                    0.40*p(3), 0.36*p(4)], 'Color', 'w');
   plot(cos(theta), sin(theta), 'k--', 'LineWidth', 1.0);
   hold on;
   for k = 1:numel(a_halka)
@@ -98,12 +93,10 @@ function fig = plot_stability_map(N, out_png)
   axis square;
   grid on;
   box on;
-  set(gca, 'FontSize', 6, 'XTick', [0.67 0.70 0.72], ...
-           'YTick', [0.67 0.70 0.72]);
-  t = title('yakinlastirma:  r = 0.9583 / 1.0000 / 1.0080', 'FontSize', 6.5);
+  set(gca, 'FontSize', 7, 'XTick', [], 'YTick', []);
+  t = title('yakinlastirma:  r = 0.9583 / 1.0000 / 1.0080', 'FontSize', 7);
   set(t, 'BackgroundColor', 'w');
 
-  %% kaydet
   if ~isempty(out_png)
     print(fig, out_png, '-dpng', '-r300');
   end

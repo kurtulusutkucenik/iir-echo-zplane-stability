@@ -1,10 +1,7 @@
 function fig = plot_3d_surface(a_list, out_png)
-%PLOT_3D_SURFACE  Z-duzleminde |H(z)| = |1 / (1 - a*z^(-N_vis))| yuzeyini cizer.
-%
-%   fig = plot_3d_surface(a_list, out_png)
-%
-%   Kutuplardaki sonsuz zirveler gorsel olarak 8 ile sinirlandirilir; birim
-%   cember uzerindeki |H(e^(jw))| egrisi kalin turuncu cizgi olarak eklenir.
+%PLOT_3D_SURFACE  Z-duzleminde |H(z)| = |1/(1 - a*z^-N)| yuzeyini cizer.
+%   Kutuplardaki zirveler 8 ile kirpilir; birim cember uzerindeki |H(e^jw)|
+%   kalin turuncu cizgi olarak eklenir.
 
   if nargin < 1 || isempty(a_list)
     a_list = [0.6 1.1];
@@ -14,7 +11,7 @@ function fig = plot_3d_surface(a_list, out_png)
   end
 
   N_vis   = 10;     % temsili gecikme
-  z_limit = 1.35;   % Z-duzlemi gosterim araligi
+  z_limit = 1.35;   % gosterim araligi
   h_cap   = 8;      % zirve kirpma siniri
   n_grid  = 161;    % izgara cozunurlugu
 
@@ -26,12 +23,11 @@ function fig = plot_3d_surface(a_list, out_png)
   z_circ = exp(1i * theta);
 
   n_a = numel(a_list);
-  fig = figure('Visible', 'off', 'Color', 'w', 'Position', [60 80 1320 560]);
+  fig = figure('Visible', 'off', 'Color', 'w', 'Position', [60 80 1040 470]);
   set(fig, 'Name', 'IIR Yanki Sistemi - |H(z)| Yuzeyi', 'NumberTitle', 'off');
 
-  % Octave 9.x'te parula yok; viridis her iki ortamda da bulunur
   try
-    cmap = viridis(256);
+    cmap = viridis(256);            % Octave 9.x'te parula yok
   catch
     cmap = jet(256);
   end
@@ -58,7 +54,7 @@ function fig = plot_3d_surface(a_list, out_png)
     xlim([-z_limit z_limit]);
     ylim([-z_limit z_limit]);
     zlim([0 h_cap + 0.6]);
-    set(gca, 'CLim', [0 h_cap]);
+    set(gca, 'CLim', [0 h_cap], 'FontSize', 9);
     grid on;
     box on;
     view([-35 28]);
@@ -70,7 +66,7 @@ function fig = plot_3d_surface(a_list, out_png)
     else
       durum = 'KARARSIZ';
     end
-    title(sprintf('%s: a = %.1f, N_{vis} = %d', durum, a, N_vis));
+    title(sprintf('%s: a = %.1f   (temsili N = %d)', durum, a, N_vis));
     colorbar;
   end
 

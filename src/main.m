@@ -1,16 +1,13 @@
 %% IIR Yanki Sistemi - Z-Duzlemi Kararlilik Analizi
-%  y[n] = x[n] + a*y[n-N]        H(z) = 1 / (1 - a*z^(-N))
-%  |a| < 1 -> kararli            |a| >= 1 -> kararsiz
-%
-%  Octave : octave --persist src/main.m
-%  MATLAB : run('src/main.m')
+%  y[n] = x[n] + a*y[n-N]   ->   H(z) = 1 / (1 - a*z^(-N))
+%  |a| < 1 kararli,  |a| >= 1 kararsiz
+%  Octave: octave --persist src/main.m   |   MATLAB: run('src/main.m')
 
 if exist('OCTAVE_VERSION', 'builtin')
     pkg load signal;
 end
 clear; close all; clc;
 
-%% 0) Yollar
 src_dir  = fileparts(mfilename('fullpath'));
 root_dir = fileparts(src_dir);
 addpath(src_dir);
@@ -22,7 +19,6 @@ if ~exist(out_dir, 'dir')
     mkdir(out_dir);
 end
 
-%% 1) Giris sinyali
 if ~exist(audio_file, 'file')
     fprintf('[BILGI] %s bulunamadi -> demo sinyal uretiliyor.\n', audio_file);
     dsp_generate_demo_audio(audio_file);
@@ -38,7 +34,7 @@ fprintf('Giris dosyasi : %s\n', audio_file);
 fprintf('fs = %d Hz, sure = %.3f s, ornek sayisi = %d, tepe = %.3f\n\n', ...
         fs, numel(x)/fs, numel(x), max(abs(x)));
 
-%% 2) Sistem parametreleri (tek ayar noktasi: src/dsp_default_config.m)
+% sistem parametreleri: tek ayar noktasi src/dsp_default_config.m
 cfg        = dsp_default_config();
 delay_sec  = cfg.delay_sec;
 a_stable   = cfg.a_stable;
@@ -53,7 +49,7 @@ end
 fprintf('Gecikme = %.3f s -> N = %d ornek\n', delay_sec, N);
 fprintf('a_stable = %.1f,  a_unstable = %.1f\n\n', a_stable, a_unstable);
 
-%% 3) Simulasyon ve dogrulama (for dongusu vs. filter)
+% for dongusu ile filter() ayni sonucu vermeli
 a_vec_stable   = [1, zeros(1, N-1), -a_stable];
 a_vec_unstable = [1, zeros(1, N-1), -a_unstable];
 
@@ -75,7 +71,6 @@ else
 end
 fprintf('Sonuclar birbirini tutuyor mu? %s\n\n', dogrulama);
 
-%% 4) Ses cikislari
 y_out_s = y_loop_s;
 peak_s  = max(abs(y_out_s));
 if peak_s > cfg.peak_limit
@@ -94,7 +89,6 @@ file_norm = fullfile(out_dir, ...
                      sprintf('echo_unstable_a%.1f_normalized.wav', a_unstable));
 audiowrite(file_norm, y_norm, fs);
 
-%% 5) Istatistikler
 n_echo = floor((numel(x) - 1) / N);
 fprintf('--- Cikis istatistikleri ---\n');
 fprintf('a = %.1f : tepe = %.3f  (olcekleme: %.3f), RMS = %.3f\n', ...
@@ -105,23 +99,19 @@ fprintf('a = %.1f : tepe = %.3f, beklenen buyume ~ a^n = %.3f (n = %d yanki)\n',
 fprintf('a = %.1f : kirpilan ornek orani = %.2f %%\n\n', ...
         a_unstable, 100 * mean(abs(y_loop_u) > 1));
 
-%% 6) 2D karsilastirma figuru
 fig_2d_file = fullfile(out_dir, 'stability_comparison_2d.png');
 plot_2d_analysis(x, fs, y_loop_s, y_loop_u, ...
                  a_stable, a_unstable, fig_2d_file);
 fprintf('[KAYIT] %s\n', fig_2d_file);
 
-%% 7) 3D |H(z)| yuzeyi
 fig_3d_file = fullfile(out_dir, 'hz_surface_3d.png');
 plot_3d_surface([a_stable a_unstable], fig_3d_file);
 fprintf('[KAYIT] %s\n', fig_3d_file);
 
-%% 8) Kararlilik haritasi (|a| taramasi)
 fig_map_file = fullfile(out_dir, 'stability_map.png');
 plot_stability_map(N, fig_map_file);
 fprintf('[KAYIT] %s\n', fig_map_file);
 
-%% 9) Ozet
 fprintf('\n--- Uretilen dosyalar (outputs/) ---\n');
 out_list = {file_s, file_clip, file_norm, fig_2d_file, fig_3d_file, fig_map_file};
 for k = 1:numel(out_list)

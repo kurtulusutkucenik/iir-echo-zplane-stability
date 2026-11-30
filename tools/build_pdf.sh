@@ -27,11 +27,15 @@ table { border-collapse: collapse; width: 100%; font-size: 9.2pt; margin: 8px 0;
 th, td { border: 1px solid #bbb; padding: 3px 5px; vertical-align: top; }
 th { background: #eee; }
 blockquote { border-left: 3px solid #999; margin-left: 0; padding-left: 10px; color: #333; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto; }
+figure { margin: 10px 0; page-break-inside: avoid; }
+figcaption { font-size: 9pt; color: #555; text-align: center; }
 CSS
 
 donustur() {
     md="$1"; baslik="$2"; pdf="${md%.md}.pdf"
-    pandoc "$md" -s --mathml --css "$TMP/stil.css" \
+    pandoc "$md" -s --mathml --embed-resources --resource-path=.:docs \
+           --css "$TMP/stil.css" \
            --metadata "title=$baslik" -o "$TMP/sayfa.html"
     chromium --headless=new --disable-gpu --no-pdf-header-footer \
              --print-to-pdf="$pdf" "file://$TMP/sayfa.html" >/dev/null 2>&1

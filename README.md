@@ -315,6 +315,9 @@ Markdown'ı güncelledikten sonra yeniden üretmek için:
 bash tools/build_pdf.sh        # pandoc + chromium (headless), denklemler MathML
 ```
 
+> Figürler PDF'e **gömülü** gelir (`--embed-resources`), yani `docs/*.pdf` tek
+> başına taşınabilir; `outputs/*.png` yanında olmasa da resimler görünür.
+
 > `.md` dosyalarını doğrudan açan bir görüntüleyici kayıtlı değilse `xdg-open`
 > bunları LibreOffice Writer'da düz metin olarak açar. PDF'ler çift tıklamayla
 > açılır; VS Code kullanıyorsanız `Ctrl+Shift+V` markdown önizlemesi verir.
@@ -383,7 +386,7 @@ a = 1.1 : kirpilan ornek orani = 5.27 %
 - **Kutup-sıfır diyagramı:** Gerçek gecikmede (`N = 4000`) kutuplar birim çember
   üzerinde üst üste binip düz bir halka oluşturur. Bu yüzden kutupların **tek tek
   ayrık** görülebilmesi için **temsili `N_vis = 12`** kullanılmış ve başlıkta
-  `(Temsili N = 12)` olarak belirtilmiştir. Kutup yarıçapı `|a|^{1/N}` figürde yazılıdır.
+  `(N = 12, r = 0.9583)` biçiminde belirtilmiştir (yarıçap `r = |a|^{1/N}`).
 - **3B yüzey:** `N_vis = 10`, ızgara `[-1.35, 1.35]²`, `Z = X + jY`.
   Kutuplardaki sonsuz zirveler `H_mag > 8 → 8` ile sınırlandırılmış; birim çember
   üzerindeki `|H(e^{jω})|` eğrisi kalın turuncu çizgi olarak yüzeyin üzerine

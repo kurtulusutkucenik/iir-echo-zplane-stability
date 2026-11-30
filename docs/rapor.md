@@ -134,10 +134,11 @@ Kararsız çıkış iki biçimde dinlenebilir hâle getirilir: **kırpılmış**
 
 ### 5.1 Kutup-sıfır, zaman domeni ve FFT — 3×2 karşılaştırma
 
-![3x2 karsilastirma](../outputs/stability_comparison_2d.png)
+![3x2 karsilastirma: kutup-sifir diyagrami, zaman domeni ve FFT spektrumu](../outputs/stability_comparison_2d.png)
 
 - **Kutup-sıfır:** `a = 0.6` kutupları birim çemberin içinde, `a = 1.1`
-  kutupları dışında; yarıçap `|a|^{1/N}` başlıkta yazılıdır (`N_vis = 12`).
+  kutupları dışında; başlıkta temsili gecikme ve yarıçap yazılıdır
+  (`N = 12, r = 0.9583` / `1.0080`).
 - **Zaman domeni:** 250 ms arayla beliren yankı kopyaları; `a = 0.6`'da
   sönümlenir, `a = 1.1`'de büyür.
 - **FFT:** 4 Hz aralıklı tarak dişleri + en güçlü bileşen etrafında ±50 Hz
@@ -145,7 +146,7 @@ Kararsız çıkış iki biçimde dinlenebilir hâle getirilir: **kırpılmış**
 
 ### 5.2 Kompleks Z-düzleminde `|H(z)|` yüzeyi
 
-![3B |H(z)| yuzeyi](../outputs/hz_surface_3d.png)
+![Z-duzleminde |H(z)| yuzeyi (a = 0.6 ve a = 1.1)](../outputs/hz_surface_3d.png)
 
 `N_vis = 10`, ızgara `[-1.35, 1.35]²`. Kutuplardaki sonsuz zirveler
 `|H| ≤ 8` ile sınırlandırılmıştır. Birim çember üzerindeki `|H(e^{j\omega})|`
@@ -155,7 +156,7 @@ kararsızlığın görsel kanıtı.
 
 ### 5.3 Kararlılık haritası (`|a|` taraması)
 
-![kararlilik haritasi](../outputs/stability_map.png)
+![|a| taramasiyla kararlilik haritasi](../outputs/stability_map.png)
 
 - **Sol panel:** `|a|` 0.05–1.30 arasında 250 noktada taranır; `|a|^{1/N} - 1`
   sapması ppm cinsinden çizilir. Eğri **`a = 1`'de sıfırı geçer**: kutuplar tam

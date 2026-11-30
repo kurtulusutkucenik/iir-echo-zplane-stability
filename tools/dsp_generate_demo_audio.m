@@ -1,11 +1,7 @@
 function x = dsp_generate_demo_audio(out_file)
 %DSP_GENERATE_DEMO_AUDIO  Demo giris sinyali uretir (16 kHz, mono, 2 s).
-%
-%   x = dsp_generate_demo_audio(out_file)
-%
-%   150 -> 3000 Hz Gauss zarfli chirp darbesi: yanki kopyalari zaman
-%   domeninde tek tek secilebilir, spektrumu duz oldugu icin tarak filtre
-%   disleri frekans domeninde bozulmadan gorunur.
+%   150 -> 3000 Hz Gauss zarfli chirp darbesi: yanki kopyalari zaman domeninde
+%   tek tek secilebilir, spektrumu duz oldugu icin tarak disleri net gorunur.
 
   if nargin < 1 || isempty(out_file)
     out_file = fullfile('audio', 'clean_input.wav');
