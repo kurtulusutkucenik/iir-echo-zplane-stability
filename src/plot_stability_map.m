@@ -1,6 +1,4 @@
 function fig = plot_stability_map(N, out_png)
-%PLOT_STABILITY_MAP  |a| taramasi ile kararlilik sinirini gosterir.
-%   Panel 1: kutup yaricapi sapmasi [ppm] | Panel 2: a^n (log) | Panel 3: kutup halkalari
 
   if nargin < 1 || isempty(N)
     N = 4000;
@@ -9,13 +7,12 @@ function fig = plot_stability_map(N, out_png)
     out_png = '';
   end
 
-  a_sweep = linspace(0.05, 1.30, 250);   % taranan kazanc
-  N_vis   = 12;                          % panel 3 icin temsili gecikme
+  a_sweep = linspace(0.05, 1.30, 250);
+  N_vis   = 12;
 
   fig = figure('Visible', 'off', 'Color', 'w', 'Position', [60 120 1040 380]);
   set(fig, 'Name', 'Kararlilik Haritasi', 'NumberTitle', 'off');
 
-  % --- Panel 1: |a|^(1/N) - 1, a = 1'de sifir gecisi
   axes('Position', [0.06 0.18 0.25 0.68]);
   dev_ppm = (a_sweep.^(1/N) - 1) * 1e6;
   plot(a_sweep, dev_ppm, 'LineWidth', 2.0, 'Color', [0.00 0.35 0.85]);
@@ -34,7 +31,6 @@ function fig = plot_stability_map(N, out_png)
   text(1.04, 0.80*yl(2), 'a = 1', 'Color', [0.85 0.10 0.10], ...
        'FontSize', 8, 'Rotation', 90, 'VerticalAlignment', 'middle');
 
-  % --- Panel 2: n. yanki tepe genligi (teori)
   axes('Position', [0.375 0.18 0.25 0.68]);
   n_echo = 0:7;
   a_demo = [0.85 1.00 1.10];
@@ -55,7 +51,6 @@ function fig = plot_stability_map(N, out_png)
   legend(arrayfun(@(v) sprintf('a = %.2f', v), a_demo, 'UniformOutput', false), ...
          'Location', 'northwest');
 
-  % --- Panel 3: temsili N icin kutup halkalari (+ yakinlastirma)
   axes('Position', [0.69 0.28 0.24 0.56]);
   theta = linspace(0, 2*pi, 400);
   plot(cos(theta), sin(theta), 'k--', 'LineWidth', 1.2);
@@ -79,7 +74,6 @@ function fig = plot_stability_map(N, out_png)
          a_halka, 'UniformOutput', false), ...
          'Location', 'southoutside', 'Orientation', 'horizontal');
 
-  % halkalar arasindaki ~%1'lik fark: yakinlastirma penceresi
   p  = get(gca, 'Position');
   axes('Position', [p(1) + 0.30*p(3), p(2) + 0.28*p(4), ...
                     0.40*p(3), 0.36*p(4)], 'Color', 'w');

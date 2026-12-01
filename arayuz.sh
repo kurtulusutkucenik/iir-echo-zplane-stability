@@ -1,13 +1,4 @@
 #!/usr/bin/env bash
-# ------------------------------------------------------------------
-# Octave'in GRAFIK ARAYUZUNU (MATLAB'a benzeyen pencereler) proje
-# kokunde acar:  Komut Penceresi + Dosya Gezgini + Calisma Alani +
-# Komut Gecmisi + Editör.
-#
-# Kullanim:
-#   bash arayuz.sh              # arayuzu ac
-#   bash arayuz.sh --kisayol    # masaustune + uygulama menusune kisayol koy
-# ------------------------------------------------------------------
 set -e
 
 KOK="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
@@ -17,7 +8,6 @@ if ! command -v octave >/dev/null 2>&1; then
     exit 1
 fi
 
-# --- Masaustu kisayolu olustur (istege bagli) ----------------------
 if [ "${1:-}" = "--kisayol" ]; then
     HEDEF_ADI="Octave - IIR Yanki Projesi"
     ICERIK="[Desktop Entry]
@@ -33,12 +23,10 @@ Categories=Education;"
         [ -d "$d" ] || continue
         printf '%s\n' "$ICERIK" > "$d/octave-iir-yanki.desktop"
         chmod +x "$d/octave-iir-yanki.desktop"
-        # XFCE/GNOME "guvenilmeyen baslatici" uyarisini kaldir
         command -v gio >/dev/null 2>&1 && \
             gio set "$d/octave-iir-yanki.desktop" metadata::trusted true 2>/dev/null || true
         echo "[kisayol] $d/octave-iir-yanki.desktop"
     done
-    # GNOME/XFCE menusunun yenilenmesi icin (varsa)
     command -v update-desktop-database >/dev/null 2>&1 && \
         update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
     echo "Bitti. Masaustundeki 'Octave - IIR Yanki Projesi' simgesine cift tiklayabilirsiniz."

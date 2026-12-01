@@ -1,11 +1,4 @@
 #!/usr/bin/env bash
-# ------------------------------------------------------------------
-# docs/*.md  ->  docs/*.pdf   (pandoc + headless chromium)
-#   - Denklemler MathML'e cevrilir (chromium 109+ destekler)
-#   - A4, 18/16 mm kenar boslugu, DejaVu fontlari (Turkce karakterler)
-# Kullanim:  bash tools/build_pdf.sh
-# Gereksinim: pandoc, chromium
-# ------------------------------------------------------------------
 set -e
 
 KOK="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
@@ -15,7 +8,7 @@ trap 'rm -rf "$TMP"' EXIT
 
 cat > "$TMP/stil.css" <<'CSS'
 @page { size: A4; margin: 18mm 16mm; }
-header#title-block-header { display: none; }   /* baslik yalnizca belgenin kendi H1'inde */
+header#title-block-header { display: none; }
 body { font-family: "DejaVu Sans", sans-serif; font-size: 10.5pt; line-height: 1.45; color: #111; }
 h1 { font-size: 20pt; border-bottom: 2px solid #333; padding-bottom: 4px; }
 h2 { font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #bbb;

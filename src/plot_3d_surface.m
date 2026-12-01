@@ -1,7 +1,4 @@
 function fig = plot_3d_surface(a_list, out_png)
-%PLOT_3D_SURFACE  Z-duzleminde |H(z)| = |1/(1 - a*z^-N)| yuzeyini cizer.
-%   Kutuplardaki zirveler 8 ile kirpilir; birim cember uzerindeki |H(e^jw)|
-%   kalin turuncu cizgi olarak eklenir.
 
   if nargin < 1 || isempty(a_list)
     a_list = [0.6 1.1];
@@ -10,10 +7,10 @@ function fig = plot_3d_surface(a_list, out_png)
     out_png = '';
   end
 
-  N_vis   = 10;     % temsili gecikme
-  z_limit = 1.35;   % gosterim araligi
-  h_cap   = 8;      % zirve kirpma siniri
-  n_grid  = 161;    % izgara cozunurlugu
+  N_vis   = 10;
+  z_limit = 1.35;
+  h_cap   = 8;
+  n_grid  = 161;
 
   v = linspace(-z_limit, z_limit, n_grid);
   [X, Y] = meshgrid(v, v);
@@ -27,7 +24,7 @@ function fig = plot_3d_surface(a_list, out_png)
   set(fig, 'Name', 'IIR Yanki Sistemi - |H(z)| Yuzeyi', 'NumberTitle', 'off');
 
   try
-    cmap = viridis(256);            % Octave 9.x'te parula yok
+    cmap = viridis(256);
   catch
     cmap = jet(256);
   end

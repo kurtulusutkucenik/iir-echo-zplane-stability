@@ -1,8 +1,3 @@
-%% IIR Yanki Sistemi - Z-Duzlemi Kararlilik Analizi
-%  y[n] = x[n] + a*y[n-N]   ->   H(z) = 1 / (1 - a*z^(-N))
-%  |a| < 1 kararli,  |a| >= 1 kararsiz
-%  Octave: octave --persist src/main.m   |   MATLAB: run('src/main.m')
-
 if exist('OCTAVE_VERSION', 'builtin')
     pkg load signal;
 end
@@ -26,7 +21,7 @@ end
 
 [x, fs] = audioread(audio_file);
 if size(x, 2) > 1
-    x = mean(x, 2);        % stereo -> mono
+    x = mean(x, 2);
 end
 x = x(:);
 
@@ -34,7 +29,6 @@ fprintf('Giris dosyasi : %s\n', audio_file);
 fprintf('fs = %d Hz, sure = %.3f s, ornek sayisi = %d, tepe = %.3f\n\n', ...
         fs, numel(x)/fs, numel(x), max(abs(x)));
 
-% sistem parametreleri: tek ayar noktasi src/dsp_default_config.m
 cfg        = dsp_default_config();
 delay_sec  = cfg.delay_sec;
 a_stable   = cfg.a_stable;
@@ -49,7 +43,6 @@ end
 fprintf('Gecikme = %.3f s -> N = %d ornek\n', delay_sec, N);
 fprintf('a_stable = %.1f,  a_unstable = %.1f\n\n', a_stable, a_unstable);
 
-% for dongusu ile filter() ayni sonucu vermeli
 a_vec_stable   = [1, zeros(1, N-1), -a_stable];
 a_vec_unstable = [1, zeros(1, N-1), -a_unstable];
 
@@ -79,12 +72,12 @@ end
 file_s = fullfile(out_dir, sprintf('echo_stable_a%.1f.wav', a_stable));
 audiowrite(file_s, y_out_s, fs);
 
-y_clip    = max(min(y_loop_u, 1), -1);      % tasma kirpilir
+y_clip    = max(min(y_loop_u, 1), -1);
 file_clip = fullfile(out_dir, ...
                      sprintf('echo_unstable_a%.1f_clipped.wav', a_unstable));
 audiowrite(file_clip, y_clip, fs);
 
-y_norm    = y_loop_u / max(abs(y_loop_u));  % ustel buyume normalize edilir
+y_norm    = y_loop_u / max(abs(y_loop_u));
 file_norm = fullfile(out_dir, ...
                      sprintf('echo_unstable_a%.1f_normalized.wav', a_unstable));
 audiowrite(file_norm, y_norm, fs);

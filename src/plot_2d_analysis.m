@@ -1,13 +1,11 @@
 function fig = plot_2d_analysis(x, fs, y_stable, y_unstable, a_stable, a_unstable, out_png)
-%PLOT_2D_ANALYSIS  Kararli / kararsiz yanki sistemini 3x2 duzende karsilastirir.
-%   Satir 1: kutup-sifir | Satir 2: zaman domini | Satir 3: FFT + tarak detayi
 
   if nargin < 7
     error('plot_2d_analysis: 7 giris argumani gerekli.');
   end
 
-  N_vis = 12;      % gorsellestirme icin temsili gecikme
-  f_max = 4000;    % spektrum ust siniri [Hz]
+  N_vis = 12;
+  f_max = 4000;
 
   x  = x(:);
   y1 = y_stable(:);
@@ -71,8 +69,6 @@ function fig = plot_2d_analysis(x, fs, y_stable, y_unstable, a_stable, a_unstabl
            'Location', 'northeast');
     set(gca, 'FontSize', 9);
 
-    % tarak disleri tum bantta secilemedigi icin en guclu bilesen cevresinde
-    % +/-50 Hz'lik, yerel maksimuma gore normalize edilmis detay penceresi
     idx = find(band & (f > 50));
     [~, im] = max(Px(idx));
     f_peak = f(idx(im));
@@ -104,7 +100,6 @@ function fig = plot_2d_analysis(x, fs, y_stable, y_unstable, a_stable, a_unstabl
 end
 
 function draw_pole_zero(a, N_vis)
-%DRAW_POLE_ZERO  Birim cember, kutuplar ve orijindeki N katli sifirlar.
   theta = linspace(0, 2*pi, 400);
   plot(cos(theta), sin(theta), 'k--', 'LineWidth', 1.0);
   hold on;
@@ -128,7 +123,6 @@ function draw_pole_zero(a, N_vis)
 end
 
 function [f, P1] = one_sided_spectrum(y, fs)
-%ONE_SIDED_SPECTRUM  Tek tarafli genlik spektrumu.
   y = y(:);
   L = numel(y);
   Y = fft(y);

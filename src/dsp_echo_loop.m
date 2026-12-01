@@ -1,5 +1,4 @@
 function y = dsp_echo_loop(x, a, N)
-%DSP_ECHO_LOOP  y[n] = x[n] + a*y[n-N]  (acik dongu; H(z) = 1/(1 - a*z^-N))
 
   if nargin < 3
     error('dsp_echo_loop: x, a ve N olmak uzere 3 giris argumani gerekli.');

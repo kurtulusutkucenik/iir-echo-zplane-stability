@@ -1,9 +1,7 @@
 function ok = kontrol_elle()
-% KONTROL_ELLE  tests/run_tests.m'den bagimsiz elle teori dogrulamasi (5 kontrol).
-%   Kullanim: addpath('tools'); kontrol_elle
 
 if exist('OCTAVE_VERSION', 'builtin')
-    pkg load signal;                 % freqz icin
+    pkg load signal;
 end
 
 here = fileparts(mfilename('fullpath'));
@@ -21,12 +19,12 @@ e  = max(abs(y - y2));
 [gecen, toplam] = rapor(gecen, toplam, 'C1', 'dongu == filter()', e, 1e-12, ...
     sprintf('max fark = %.3e', e));
 
-p  = roots([1, zeros(1, N-1), -a]);          % |z_k| = a^(1/N)
+p  = roots([1, zeros(1, N-1), -a]);
 e  = abs(max(abs(p)) - a^(1/N));
 [gecen, toplam] = rapor(gecen, toplam, 'C2', 'max|p| == |a|^(1/N)', e, 1e-9, ...
     sprintf('max|p| = %.6f, |a|^(1/N) = %.6f', max(abs(p)), a^(1/N)));
 
-h  = dsp_echo_loop([1; zeros(2000, 1)], a, N);    % h[mN] = a^m, digerleri 0
+h  = dsp_echo_loop([1; zeros(2000, 1)], a, N);
 m  = 0:4;
 e  = max(abs(h(1 + m*N) - (a.^m).'));
 [gecen, toplam] = rapor(gecen, toplam, 'C3', 'h[mN] == a^m', e, 1e-12, ...
@@ -38,7 +36,7 @@ e  = max(abs([abs(H(1)) - 1/(1-a), abs(H(2)) - 1/(1+a)]));
     sprintf('%.3f / %.3f  (teori %.3f / %.3f)', ...
             abs(H(1)), abs(H(2)), 1/(1-a), 1/(1+a)));
 
-ys = dsp_echo_loop(ones(100, 1), 1, 10);          % a = 1: y[100] = 10
+ys = dsp_echo_loop(ones(100, 1), 1, 10);
 e  = abs(ys(end) - (floor(99/10) + 1));
 [gecen, toplam] = rapor(gecen, toplam, 'C5', 'a=1 -> y[100] = 10', e, 1e-12, ...
     sprintf('y[100] = %.1f', ys(end)));

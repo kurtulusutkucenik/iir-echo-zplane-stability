@@ -1,6 +1,4 @@
 function ok = run_tests()
-%RUN_TESTS  Otomatik dogrulama testleri (MATLAB / GNU Octave).
-%   octave --eval "addpath('tests'); run_tests"   ->   ok = tum testler gecti
 
   root = fileparts(fileparts(mfilename('fullpath')));
   addpath(fullfile(root, 'src'));
