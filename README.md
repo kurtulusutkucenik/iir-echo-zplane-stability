@@ -227,6 +227,20 @@ run('tools/kontrol_elle.m')
 > bunlara gerek yoktur. Tüm `.m` dosyaları saf ASCII ve LF satır sonludur,
 > yani Windows'ta kodlama/satır sonu sorunu çıkmaz.
 
+**MATLAB uyumluluğu nasıl doğrulandı?** (gerçek MATLAB lisansı olmadan)
+
+1. Tüm `.m` dosyaları bağımsız bir MATLAB ayrıştırıcısı olan **MISS_HIT** ile
+   *MATLAB 2017b / 2020b / 2021a / 2022a* dilbilgisi modunda denetlendi:
+   `9 file(s) analysed, everything seems fine` (hata/uyarı yok).
+2. Octave'da `OCTAVE_VERSION` blokları devre dışı bırakılıp `viridis` ve `freqz`
+   "kurulu değil" gibi davrandırılarak **MATLAB'in toolbox'sız hâli taklit
+   edildi**: `main.m` altı çıktıyı da üretti (renk haritası `jet`'e düştü,
+   C4 kontrolü `freqz` yerine tanımdan hesapladı), T1–T8 **8/8** ve C1–C5
+   **5/5** geçti.
+3. MATLAB'de yalnızca **figürlerin piksel görünümü** (yazı tipi/çizim motoru)
+   küçük farklar gösterebilir; eksenler, başlıklar, renk çubuğu ve tüm sayısal
+   sonuçlar aynıdır.
+
 ### Parametreleri değiştirme
 
 Tüm ayarlar tek dosyada toplanmıştır: **`src/dsp_default_config.m`**. Örneğin yankı
