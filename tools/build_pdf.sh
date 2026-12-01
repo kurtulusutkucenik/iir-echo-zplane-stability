@@ -38,4 +38,12 @@ donustur() {
 }
 
 donustur docs/rapor.md                "Teslim Raporu - IIR Yanki Sistemi"
+donustur docs/ek-kod.md               "Ek - Kaynak Kod ve Test Ciktilari"
 donustur docs/octave-hizli-basvuru.md "GNU Octave Hizli Basvuru"
+
+# Tek dosya teslim: rapor + ek (sistem yalnizca .pdf kabul ettiginde kullanilir)
+if command -v pdfunite >/dev/null 2>&1; then
+    pdfunite docs/rapor.pdf docs/ek-kod.pdf docs/teslim-tek-dosya.pdf
+    printf '[PDF] %-40s %6.1f KB\n' "docs/teslim-tek-dosya.pdf" \
+           "$(stat -c %s docs/teslim-tek-dosya.pdf | awk '{print $1/1024}')"
+fi

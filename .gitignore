@@ -11,3 +11,6 @@ Thumbs.db
 # Editör
 .vscode/
 .idea/
+
+# PDF üretim betiğinin birleştirdiği teslim dosyası (rapor+ek; elle üretilir)
+docs/teslim-tek-dosya.pdf

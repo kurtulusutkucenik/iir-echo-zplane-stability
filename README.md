@@ -43,6 +43,8 @@ figürler tek dosyada. **PDF:** [`docs/rapor.pdf`](docs/rapor.pdf) (7 sayfa, A4)
 ├── docs/
 │   ├── rapor.md                            # Teslim raporu (tek dosya, okunur özet)
 │   ├── rapor.pdf                           # Aynı raporun PDF sürümü (7 sayfa, A4)
+│   ├── ek-kod.md                           # Ek: tam kaynak kod, çalıştırma ve test çıktıları
+│   ├── ek-kod.pdf                          # Aynı ekin PDF sürümü (17 sayfa, A4)
 │   ├── octave-hizli-basvuru.md             # Octave'a yeni başlayanlar için kılavuz
 │   └── octave-hizli-basvuru.pdf            # Kılavuzun PDF sürümü (5 sayfa, A4)
 ├── audio/
@@ -342,12 +344,18 @@ SONUC: 5/5 ELLE KONTROL GECTI
 ### Belgeleri PDF'e çevirme
 
 `docs/*.md` dosyalarının okunur PDF sürümleri depoda hazır
-(`docs/rapor.pdf` — 7 sayfa, `docs/octave-hizli-basvuru.pdf` — 5 sayfa, A4).
+(`docs/rapor.pdf` — 7 sayfa, `docs/ek-kod.pdf` — 17 sayfa,
+`docs/octave-hizli-basvuru.pdf` — 5 sayfa, A4).
 Markdown'ı güncelledikten sonra yeniden üretmek için:
 
 ```bash
 bash tools/build_pdf.sh        # pandoc + chromium (headless), denklemler MathML
 ```
+
+Betik ayrıca **`docs/teslim-tek-dosya.pdf`** üretir: rapor (7 sayfa) + ek
+(tam kaynak kod, 17 sayfa) tek PDF'te birleşir. Teslim sistemi yalnızca
+`.pdf` kabul ediyorsa (`zip`, `m` vb. reddediliyorsa) bu dosya gönderilir —
+rapor ve kod tek dosyada, 24 sayfa.
 
 > Figürler PDF'e **gömülü** gelir (`--embed-resources`), yani `docs/*.pdf` tek
 > başına taşınabilir; `outputs/*.png` yanında olmasa da resimler görünür.
