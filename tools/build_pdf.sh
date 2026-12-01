@@ -43,7 +43,13 @@ donustur docs/octave-hizli-basvuru.md "GNU Octave Hizli Basvuru"
 
 # Tek dosya teslim: rapor + ek (sistem yalnizca .pdf kabul ettiginde kullanilir)
 if command -v pdfunite >/dev/null 2>&1; then
-    pdfunite docs/rapor.pdf docs/ek-kod.pdf docs/teslim-tek-dosya.pdf
+    pdfunite docs/rapor.pdf docs/ek-kod.pdf "$TMP/birlesik.pdf"
+    # pdfunite obje numaralandirmasi tutarsiz birakir; qpdf ile temizle + linearize et
+    if command -v qpdf >/dev/null 2>&1; then
+        qpdf --linearize "$TMP/birlesik.pdf" docs/teslim-tek-dosya.pdf
+    else
+        cp "$TMP/birlesik.pdf" docs/teslim-tek-dosya.pdf
+    fi
     printf '[PDF] %-40s %6.1f KB\n' "docs/teslim-tek-dosya.pdf" \
            "$(stat -c %s docs/teslim-tek-dosya.pdf | awk '{print $1/1024}')"
 fi
