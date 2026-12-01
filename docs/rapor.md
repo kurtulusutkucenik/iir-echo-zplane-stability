@@ -3,6 +3,8 @@
 > Bu dosya projenin **tek başına okunabilir teslim raporudur**. Kurulum, parametre
 > ve test ayrıntıları `README.md` içindedir. Rapordaki bütün sayılar depodaki
 > kodun ürettiği gerçek çıktılardan alınmıştır (Octave 9.4.0, `signal` 1.4.6).
+> Kaynak kod, commit geçmişi ve CI sonuçları:
+> <https://github.com/kurtulusutkucenik/iir-echo-zplane-stability>
 
 ---
 
