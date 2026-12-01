@@ -2,7 +2,7 @@
 
 [![testler](https://github.com/kurtulusutkucenik/iir-echo-zplane-stability/actions/workflows/tests.yml/badge.svg)](https://github.com/kurtulusutkucenik/iir-echo-zplane-stability/actions/workflows/tests.yml)
 
-**Ortam:** MATLAB ve GNU Octave 9.4.0 (aynı kod, sıfır hata)
+**Ortam:** GNU Octave 9.4.0'da test edildi; **MATLAB** için ayrı sürüm/toolbox gerekmez (aynı kod)
 
 Bir ses sinyaline geri beslemeli (IIR) yankı uygulayan `y[n] = x[n] + a·y[n-N]`
 sisteminin **Z-düzlemi kutup-sıfır analizi**, **kararlı / kararsız** davranışı ve
@@ -206,6 +206,26 @@ run('src/main.m')
 > `src/main.m` en başında `if exist('OCTAVE_VERSION','builtin'); pkg load signal; end`
 > bloğu bulunur; aynı dosya MATLAB'de bu blok atlanarak çalışır.
 > Grafikler `print(fig, 'dosya.png', '-dpng', '-r300')` ile kaydedilir (iki ortamda da aynı).
+
+**Windows'ta hiçbir kurulum gerekmez:** MATLAB'de proje klasörünü *Current Folder*
+yapın, `src/main.m` dosyasını açıp **Run (F5)** deyin. `main.m` kendi yolunu
+`mfilename('fullpath')` ile bulup `src/` ve `tools/` klasörlerini kendisi `addpath`
+eder, yani elle path eklemek gerekmez. **Zorunlu toolbox yoktur**
+(`filter`, `roots`, `audioread`, `audiowrite` MATLAB çekirdeğindedir);
+Signal Processing Toolbox kurulu değilse `tools/kontrol_elle.m` içindeki `freqz`
+çağrısı otomatik olarak tanımdan hesaplamaya düşer.
+
+```matlab
+% testler (main.m bir kez çalıştıktan sonra)
+run('tests/run_tests.m')
+
+% elle teori kontrolü (isteğe bağlı)
+run('tools/kontrol_elle.m')
+```
+
+> `run.sh` ve `arayuz.sh` yalnızca Linux/bash içindir; Windows + MATLAB'de
+> bunlara gerek yoktur. Tüm `.m` dosyaları saf ASCII ve LF satır sonludur,
+> yani Windows'ta kodlama/satır sonu sorunu çıkmaz.
 
 ### Parametreleri değiştirme
 

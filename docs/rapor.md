@@ -195,9 +195,14 @@ octave --eval "addpath('src','tests'); run_tests"
 ```
 
 ```matlab
-% MATLAB
-run('src/main.m')
+% Windows + MATLAB: kurulum ve toolbox gerekmez
+run('src/main.m')          % WAV + 3 figür + doğrulama
+run('tests/run_tests.m')   % T1–T8
 ```
+
+`main.m` yolunu `mfilename('fullpath')` ile bulup `src/` ve `tools/` klasörlerini
+kendisi `addpath` eder; elle path eklemek gerekmez. `run.sh` ve `arayuz.sh`
+yalnızca Linux/bash içindir, Windows'ta gerekmez.
 
 ---
 
@@ -244,8 +249,11 @@ yanıtını `freqz` ile yeniden hesaplar ve C1–C5 kontrollerini raporlar
 
 ## 9. Varsayımlar ve sınırlar
 
-- Kod **Octave 9.4.0 + signal 1.4.6** ile test edilmiştir; MATLAB ile uyumludur
-  (`parula` yerine `viridis`, yoksa `jet`; `audiowrite` iki ortamda da mevcut).
+- Kod **Octave 9.4.0 + signal 1.4.6** ile test edilmiştir; **Windows + MATLAB** için
+  ayrı sürüm ya da zorunlu toolbox gerekmez: Octave'e özel satırlar `OCTAVE_VERSION`
+  kontrolüyle atlanır (`parula` yerine `viridis`, yoksa `jet`), `filter`, `roots`,
+  `audioread`, `audiowrite` her iki ortamda da çekirdektedir, `freqz` yoksa değer
+  tanımdan hesaplanır.
 - Kutup-sıfır ve 3B figürlerde kutupların ayrık görülebilmesi için **temsili**
   $N_{\mathrm{vis}}$ kullanılmıştır; gerçek sistem $N = 4000$'dir ve bu, metinde ayrıca
   belirtilmiştir.

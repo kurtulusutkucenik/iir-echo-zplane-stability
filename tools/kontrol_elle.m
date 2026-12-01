@@ -30,7 +30,12 @@ e  = max(abs(h(1 + m*N) - (a.^m).'));
 [gecen, toplam] = rapor(gecen, toplam, 'C3', 'h[mN] == a^m', e, 1e-12, ...
     sprintf('h[mN] = %s', mat2str(h(1 + m*N).', 4)));
 
-H  = freqz(1, [1, zeros(1, N-1), -a], [0, fs/(2*N)], fs);
+try
+    H = freqz(1, [1, zeros(1, N-1), -a], [0, fs/(2*N)], fs);
+catch
+    w = [0, pi/N];
+    H = 1 ./ (1 - a * exp(-1i * w * N));
+end
 e  = max(abs([abs(H(1)) - 1/(1-a), abs(H(2)) - 1/(1+a)]));
 [gecen, toplam] = rapor(gecen, toplam, 'C4', '|H(0)|, |H(fs/2N)| teori', e, 1e-3, ...
     sprintf('%.3f / %.3f  (teori %.3f / %.3f)', ...
