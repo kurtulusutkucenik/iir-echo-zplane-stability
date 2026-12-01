@@ -25,13 +25,13 @@ olarak gösterilir. Amaçlanan kazanımlar:
 
 $$y[n] = x[n] + a \cdot y[n-N]$$
 
-`x[n]`: giriş, `y[n]`: çıkış, `a`: geri besleme kazancı, `N`: yankının örnek
+$x[n]$: giriş, $y[n]$: çıkış, $a$: geri besleme kazancı, $N$: yankının örnek
 cinsinden gecikmesi. Denklem, çıkışın kendi gecikmiş hâliyle toplandığı bir
 **IIR (sonsuz dürtü yanıtlı)** sistemdir.
 
 ### 2.2 Transfer fonksiyonu ve dürtü yanıtı
 
-Z-dönüşümü alınıp `Y(z)` yalnız bırakılırsa
+Z-dönüşümü alınıp $Y(z)$ yalnız bırakılırsa
 
 $$H(z) = \frac{Y(z)}{X(z)} = \frac{1}{1 - a\,z^{-N}}$$
 
@@ -41,20 +41,20 @@ $$H(z) = \sum_{m=0}^{\infty} a^{m} z^{-mN}
 \quad\Longrightarrow\quad
 h[n] = a^{m}\,\delta[n-mN],\;\; m = 0,1,2,\dots$$
 
-Dürtü yanıtı, aralarında `N` örnek (bu projede 250 ms) bulunan ve her adımda
-`a` oranında zayıflayan/büyüyen bir **delta dizisidir**. Bu yüzden sistem hem
+Dürtü yanıtı, aralarında $N$ örnek (bu projede 250 ms) bulunan ve her adımda
+$a$ oranında zayıflayan/büyüyen bir **delta dizisidir**. Bu yüzden sistem hem
 zaman domeninde "yankı üreteci", hem frekans domeninde **tarak (comb) filtre**
 olarak davranır.
 
 ### 2.3 Kutuplar
 
-`1 - a z^{-N} = 0` denkleminin kökleri (`z = a^{1/N} e^{j2\pi k/N}` biçiminde)
+$1 - a z^{-N} = 0$ denkleminin kökleri ($z = a^{1/N} e^{\,j2\pi k/N}$ biçiminde)
 
 $$z_k = |a|^{1/N}\, e^{\,j(\angle a + 2\pi k)/N},
 \qquad k = 0,1,\dots,N-1$$
 
-elde edilir. Yani `N` adet kutup, yarıçapı **`r = |a|^{1/N}`** olan bir daire
-üzerine eşit açı aralıklarıyla dizilir; `z = 0`'da `N-1` katlı bir sıfır vardır.
+elde edilir. Yani $N$ adet kutup, yarıçapı $r = \lvert a \rvert^{1/N}$ olan bir daire
+üzerine eşit açı aralıklarıyla dizilir; $z = 0$'da $N-1$ katlı bir sıfır vardır.
 
 ### 2.4 Kararlılık koşulu
 
@@ -65,41 +65,41 @@ $$r = |a|^{1/N} < 1 \iff |a| < 1$$
 
 | Durum | Kutup yarıçapı | Davranış |
 |---|---|---|
-| `\|a\| < 1` | `r < 1` | Her yankı `\|a\|` kat zayıflar → çıkış sönümlenir, **kararlı** |
-| `\|a\| = 1` | `r = 1` | Yankılar aynı genlikte sürer; basamak girişte çıkış birikir, **marjinal / BIBO değil** |
-| `\|a\| > 1` | `r > 1` | Yankılar her turda büyür → **kararsız**, çıkış taşar |
+| $\vert a \vert < 1$ | $r < 1$ | Her yankı $\vert a \vert$ kat zayıflar → çıkış sönümlenir, **kararlı** |
+| $\vert a \vert = 1$ | $r = 1$ | Yankılar aynı genlikte sürer; basamak girişte çıkış birikir, **marjinal / BIBO değil** |
+| $\vert a \vert > 1$ | $r > 1$ | Yankılar her turda büyür → **kararsız**, çıkış taşar |
 
-**Ölçek sezgisi:** gerçek gecikmede `N = 4000` olduğundan kutup yarıçapı bire
+**Ölçek sezgisi:** gerçek gecikmede $N = 4000$ olduğundan kutup yarıçapı bire
 çok yakındır ve aradaki fark ppm mertebesindedir:
 
-| `a` | `r = \|a\|^{1/N}`, `N = 4000` | Birim çembere sapma | `N = 12` (temsili, görsel) |
+| $a$ | $r = \vert a \vert^{1/N}$, $N = 4000$ | Birim çembere sapma | $N = 12$ (temsili, görsel) |
 |---|---|---|---|
-| `0.6` | `0.999872` | `-127.7` ppm | `0.9583` |
-| `1.1` | `1.000024` | `+23.8` ppm  | `1.0080` |
+| $0.6$ | $0.999872$ | $-127.7$ ppm | $0.9583$ |
+| $1.1$ | $1.000024$ | $+23.8$ ppm  | $1.0080$ |
 
 Bu yüzden kutup-sıfır diyagramında kutuplar üst üste binip tek bir halka gibi
 görünür; kutupların **tek tek ayrık** görülebilmesi için figürlerde temsili
-`N_vis = 12` kullanılmış ve başlıkta belirtilmiştir. `a = 1` sınırının kendisi
+$N_{\mathrm{vis}} = 12$ kullanılmış ve başlıkta belirtilmiştir. $a = 1$ sınırının kendisi
 `outputs/stability_map.png` içinde ppm ekseninde kesin olarak görülür.
 
 ---
 
 ## 3. Frekans cevabı ve tarak etkisi
 
-Birim çember üzerinde `z = e^{j\omega}` yazılırsa
+Birim çember üzerinde $z = e^{\,j\omega}$ yazılırsa
 
 $$H(e^{j\omega}) = \frac{1}{1 - a e^{-j\omega N}},
 \qquad
 |H(e^{j\omega})| = \frac{1}{\sqrt{1 - 2a\cos(\omega N) + a^{2}}}$$
 
-- `\omega N = 2\pi m` (yani `f = m f_s/N`) noktalarında **tepe**, arada **çukur** oluşur.
-- Diş aralığı `\Delta f = f_s/N = 16000/4000 = 4 Hz`'dir.
-- `0 < a < 1` için tepe/çukur oranı `(1+a)/(1-a)`; `a = 0.6` için `1.6/0.4 = 4`.
-- `a > 1` durumunda tepe yönü tersine döner: `|H(0)| = 1/|1-a| = 10` (a = 1.1).
+- $\omega N = 2\pi m$ (yani $f = m f_s/N$) noktalarında **tepe**, arada **çukur** oluşur.
+- Diş aralığı $\Delta f = f_s/N = 16000/4000 = 4$ Hz'dir.
+- $0 < a < 1$ için tepe/çukur oranı $(1+a)/(1-a)$; $a = 0.6$ için $1.6/0.4 = 4$.
+- $a > 1$ durumunda tepe yönü tersine döner: $\lvert H(0) \rvert = 1/\lvert 1-a \rvert = 10$ ($a = 1.1$).
 
-Giriş sinyali 2 s (32000 örnek) olduğu için spektral çözünürlük `f_s/L = 0.5 Hz`,
+Giriş sinyali 2 s (32000 örnek) olduğu için spektral çözünürlük $f_s/L = 0.5$ Hz,
 tarak aralığı ise 4 Hz'dir; dişler tüm bantta seçilemediğinden `outputs/stability_comparison_2d.png`
-içinde girişin en güçlü bileşeni etrafında ±50 Hz'lik normalize bir yakınlaştırma
+içinde girişin en güçlü bileşeni etrafında $\pm 50$ Hz'lik normalize bir yakınlaştırma
 penceresi verilmiştir.
 
 ---
@@ -107,26 +107,26 @@ penceresi verilmiştir.
 ## 4. Sayısal doğrulama
 
 Açık `for` döngüsüyle yazılan `dsp_echo_loop()` ile MATLAB/Octave yerleşik
-`filter()` fonksiyonu, aynı katsayı vektörü `b = 1`, `a_vec = [1, 0…0, -a]`
-kullanılarak karşılaştırılmıştır (2 s, `f_s = 16 kHz`, `N = 4000`, giriş tepe
-değeri `0.850`):
+`filter()` fonksiyonu, aynı katsayı vektörü $b = 1$, $a_{\mathrm{vec}} = [1,\,0,\dots,0,\,-a]$
+kullanılarak karşılaştırılmıştır (2 s, $f_s = 16$ kHz, $N = 4000$, giriş tepe
+değeri $0.850$):
 
 | Ölçüm | Sonuç |
 |---|---|
-| `max\|y_loop - y_filter\|`, `a = 0.6` | `0.000e+00` |
-| `max\|y_loop - y_filter\|`, `a = 1.1` | `0.000e+00` |
-| `a = 0.6` çıkış tepe / RMS | `0.850` / `0.157` (ölçekleme gerekmedi) |
-| `a = 1.1` çıkış tepe | `1.506` |
-| `a = 1.1` kırpılan örnek oranı | `5.27 %` |
+| $\max \lvert y_{\mathrm{loop}} - y_{\mathrm{filter}} \rvert$, $a = 0.6$ | `0.000e+00` |
+| $\max \lvert y_{\mathrm{loop}} - y_{\mathrm{filter}} \rvert$, $a = 1.1$ | `0.000e+00` |
+| $a = 0.6$ çıkış tepe / RMS | $0.850$ / $0.157$ (ölçekleme gerekmedi) |
+| $a = 1.1$ çıkış tepe | $1.506$ |
+| $a = 1.1$ kırpılan örnek oranı | $5.27\ \%$ |
 
-`a = 1.1` için en büyük tepe **6. yankıda** oluşur ve teoriyle birebir uyuşur:
-`0.850 \times 1.1^{6} = 1.506`. 7. yankı `1.75 s + 0.30 s > 2 s` olduğu için
-pencere dışına taşar; bu nedenle `a^{7} = 1.949` değeri ölçülen tepeye değil,
+$a = 1.1$ için en büyük tepe **6. yankıda** oluşur ve teoriyle birebir uyuşur:
+$0.850 \times 1.1^{6} = 1.506$. 7. yankı $1.75\ \mathrm{s} + 0.30\ \mathrm{s} > 2\ \mathrm{s}$ olduğu için
+pencere dışına taşar; bu nedenle $a^{7} = 1.949$ değeri ölçülen tepeye değil,
 teorik büyüme eğilimine karşılık gelir.
 
 Kararsız çıkış iki biçimde dinlenebilir hâle getirilir: **kırpılmış** (taşan
-örnekler `±1`'e sabitlenir, bozulma duyulur) ve **normalize edilmiş** (genlik
-`max|y|`'ye bölünür, büyüme duyulur ama taşma olmaz).
+örnekler $\pm 1$'e sabitlenir, bozulma duyulur) ve **normalize edilmiş** (genlik
+$\max \lvert y \rvert$'ye bölünür, büyüme duyulur ama taşma olmaz).
 
 ---
 
@@ -134,36 +134,36 @@ Kararsız çıkış iki biçimde dinlenebilir hâle getirilir: **kırpılmış**
 
 ### 5.1 Kutup-sıfır, zaman domeni ve FFT — 3×2 karşılaştırma
 
-- **Kutup-sıfır:** `a = 0.6` kutupları birim çemberin içinde, `a = 1.1`
+- **Kutup-sıfır:** $a = 0.6$ kutupları birim çemberin içinde, $a = 1.1$
   kutupları dışında; başlıkta temsili gecikme ve yarıçap yazılıdır
-  (`N = 12, r = 0.9583` / `1.0080`).
-- **Zaman domeni:** 250 ms arayla beliren yankı kopyaları; `a = 0.6`'da
-  sönümlenir, `a = 1.1`'de büyür.
-- **FFT:** 4 Hz aralıklı tarak dişleri + en güçlü bileşen etrafında ±50 Hz
+  ($N = 12$, $r = 0.9583$ / $1.0080$).
+- **Zaman domeni:** 250 ms arayla beliren yankı kopyaları; $a = 0.6$'da
+  sönümlenir, $a = 1.1$'de büyür.
+- **FFT:** 4 Hz aralıklı tarak dişleri + en güçlü bileşen etrafında $\pm 50$ Hz
   normalize yakınlaştırma.
 
-![3x2 karsilastirma: kutup-sifir diyagrami, zaman domeni ve FFT spektrumu](../outputs/stability_comparison_2d.png)
+![3×2 karşılaştırma: kutup-sıfır diyagramı, zaman domeni ve FFT spektrumu](../outputs/stability_comparison_2d.png)
 
-### 5.2 Kompleks Z-düzleminde `|H(z)|` yüzeyi
+### 5.2 Kompleks Z-düzleminde $\lvert H(z) \rvert$ yüzeyi
 
-`N_vis = 10`, ızgara `[-1.35, 1.35]²`. Kutuplardaki sonsuz zirveler
-`|H| ≤ 8` ile sınırlandırılmıştır. Birim çember üzerindeki `|H(e^{j\omega})|`
-eğrisi kalın turuncu çizgi olarak yüzeye oturtulmuştur: `a = 1.1` durumunda
+$N_{\mathrm{vis}} = 10$, ızgara $[-1.35,\,1.35]^{2}$. Kutuplardaki sonsuz zirveler
+$\lvert H \rvert \le 8$ ile sınırlandırılmıştır. Birim çember üzerindeki $\lvert H(e^{\,j\omega}) \rvert$
+eğrisi kalın turuncu çizgi olarak yüzeye oturtulmuştur: $a = 1.1$ durumunda
 rezonans tepeleri birim çemberin **dışında** kalan kutup halkasına denk gelir —
 kararsızlığın görsel kanıtı.
 
-![Z-duzleminde |H(z)| yuzeyi (a = 0.6 ve a = 1.1)](../outputs/hz_surface_3d.png)
+![Z-düzleminde $\lvert H(z) \rvert$ yüzeyi ($a = 0.6$ ve $a = 1.1$)](../outputs/hz_surface_3d.png)
 
-### 5.3 Kararlılık haritası (`|a|` taraması)
+### 5.3 Kararlılık haritası ($\lvert a \rvert$ taraması)
 
-- **Sol panel:** `|a|` 0.05–1.30 arasında 250 noktada taranır; `|a|^{1/N} - 1`
-  sapması ppm cinsinden çizilir. Eğri **`a = 1`'de sıfırı geçer**: kutuplar tam
-  bu değerde birim çembere girer/çıkar, yani kararlılık sınırı `a = 1`'dir.
-- **Orta panel:** `a^{n}` yankı genliği (log ölçek) — sönümlü / marjinal / büyüyen.
-- **Sağ panel:** temsili `N = 12` için kutup halkaları ve `r = 0.9583 / 1.0000 /
-  1.0080` farkını gösteren yakınlaştırma penceresi.
+- **Sol panel:** $\lvert a \rvert$ 0.05–1.30 arasında 250 noktada taranır; $\lvert a \rvert^{1/N} - 1$
+  sapması ppm cinsinden çizilir. Eğri **$a = 1$'de sıfırı geçer**: kutuplar tam
+  bu değerde birim çembere girer/çıkar, yani kararlılık sınırı $a = 1$'dir.
+- **Orta panel:** $a^{n}$ yankı genliği (log ölçek) — sönümlü / marjinal / büyüyen.
+- **Sağ panel:** temsili $N = 12$ için kutup halkaları ve $r = 0.9583$ / $1.0000$ /
+  $1.0080$ farkını gösteren yakınlaştırma penceresi.
 
-![|a| taramasiyla kararlilik haritasi](../outputs/stability_map.png)
+![$\lvert a \rvert$ taramasıyla kararlılık haritası](../outputs/stability_map.png)
 
 ---
 
@@ -173,14 +173,14 @@ Bütün ayarlar tek dosyada, `src/dsp_default_config.m` içindedir:
 
 | Alan | Varsayılan | Anlamı |
 |---|---|---|
-| `cfg.delay_sec` | `0.25` | Yankı gecikmesi [s]; `N = round(delay_sec * fs)` |
-| `cfg.a_stable` | `0.6` | Kararlı örnek kazanç (`\|a\| < 1`) |
-| `cfg.a_unstable` | `1.1` | Kararsız örnek kazanç (`\|a\| \ge 1`) |
-| `cfg.peak_limit` | `0.99` | WAV'a yazmadan önce uygulanan tepe sınırı |
-| `cfg.fs_expected` | `16000` | Beklenen örnekleme frekansı [Hz] |
+| `cfg.delay_sec` | $0.25$ | Yankı gecikmesi [s]; $N = \mathrm{round}(0.25\,f_s)$ |
+| `cfg.a_stable` | $0.6$ | Kararlı örnek kazanç ($\lvert a \rvert < 1$) |
+| `cfg.a_unstable` | $1.1$ | Kararsız örnek kazanç ($\lvert a \rvert \ge 1$) |
+| `cfg.peak_limit` | $0.99$ | WAV'a yazmadan önce uygulanan tepe sınırı |
+| `cfg.fs_expected` | $16000$ | Beklenen örnekleme frekansı [Hz] |
 
-Gecikmeyi 125 ms yapmak için tek satır yeterlidir (`N` otomatik `2000` olur,
-WAV adları `a` değerinden türetildiği için kendiliğinden güncellenir):
+Gecikmeyi 125 ms yapmak için tek satır yeterlidir ($N$ otomatik $2000$ olur,
+WAV adları $a$ değerinden türetildiği için kendiliğinden güncellenir):
 
 ```matlab
 cfg.delay_sec = 0.125;   % N = round(0.125 * 16000) = 2000
@@ -208,13 +208,13 @@ run('src/main.m')
 | Test | Ne doğrular | Ölçülen sonuç |
 |---|---|---|
 | T1 | `dsp_echo_loop()` = `filter()` | `0.000e+00` |
-| T2 | `N = 1` özel durumu | `0.000e+00` |
-| T3 | kutup yarıçapı `= \|a\|^{1/N}` | hata `~2.7e-15` (CI'de `1.8e-15`) |
-| T4 | `a < 1` kararlı, `a > 1` kararsız | `\|p\|`: `0.9583` / `1.0080` |
+| T2 | $N = 1$ özel durumu | `0.000e+00` |
+| T3 | kutup yarıçapı $= \lvert a \rvert^{1/N}$ | hata `~2.7e-15` (CI'de `1.8e-15`) |
+| T4 | $a < 1$ kararlı, $a > 1$ kararsız | $\lvert p \rvert$: `0.9583` / `1.0080` |
 | T5 | hatalı girişlerin reddi | `4/4` |
 | T6 | 3 WAV çıktısı (16 kHz, 2 s) | tamam |
 | T7 | 3 PNG figürü (> 30 KB) | tamam |
-| T8 | parametre dosyası tutarlılığı | `N = 4000`, `a = 0.6 / 1.1` |
+| T8 | parametre dosyası tutarlılığı | $N = 4000$, $a = 0.6$ / $1.1$ |
 
 Aynı testler her `push` ve `pull_request` olayında **GitHub Actions** üzerinde
 (Ubuntu + Octave, `.github/workflows/tests.yml`) yeniden koşar: iş önce
@@ -231,26 +231,26 @@ yanıtını `freqz` ile yeniden hesaplar ve C1–C5 kontrollerini raporlar
 
 ## 8. Sonuç
 
-- Sistemin kararlılığı **yalnızca `a`'ya** bağlıdır: `|a| < 1` kararlı,
-  `|a| = 1` marjinal, `|a| > 1` kararsız. `N` yalnızca kutup sayısını ve
+- Sistemin kararlılığı **yalnızca $a$'ya** bağlıdır: $\lvert a \rvert < 1$ kararlı,
+  $\lvert a \rvert = 1$ marjinal, $\lvert a \rvert > 1$ kararsız. $N$ yalnızca kutup sayısını ve
   yarıçapın bire ne kadar yakın olduğunu değiştirir, kararlılık sınırını
   değiştirmez.
 - Açık `for` döngüsü ile `filter()` **birebir** aynı sonucu verir
   (`0.000e+00`), yani teorik model ile kod tutarlıdır.
-- Kararsız durumda büyüme `a^{m}` ile üstel, kararlı durumda ise aynı oranla
-  sönümlüdür; ölçümler teoriyle uyuşur (`0.850 × 1.1^{6} = 1.506`).
-- Frekans domeninde sistem 4 Hz aralıklı tarak filtre gibi davranır; `a`
-  büyüdükçe tepe/çukur oranı `(1+a)/(1-a)` ile artar.
+- Kararsız durumda büyüme $a^{m}$ ile üstel, kararlı durumda ise aynı oranla
+  sönümlüdür; ölçümler teoriyle uyuşur ($0.850 \times 1.1^{6} = 1.506$).
+- Frekans domeninde sistem 4 Hz aralıklı tarak filtre gibi davranır; $a$
+  büyüdükçe tepe/çukur oranı $(1+a)/(1-a)$ ile artar.
 
 ## 9. Varsayımlar ve sınırlar
 
 - Kod **Octave 9.4.0 + signal 1.4.6** ile test edilmiştir; MATLAB ile uyumludur
   (`parula` yerine `viridis`, yoksa `jet`; `audiowrite` iki ortamda da mevcut).
 - Kutup-sıfır ve 3B figürlerde kutupların ayrık görülebilmesi için **temsili**
-  `N_vis` kullanılmıştır; gerçek sistem `N = 4000`'dir ve bu, metinde ayrıca
+  $N_{\mathrm{vis}}$ kullanılmıştır; gerçek sistem $N = 4000$'dir ve bu, metinde ayrıca
   belirtilmiştir.
-- `a = 1` marjinal durumu ölçümle değil, analitik olarak değerlendirilmiştir
-  (basamak girişte çıkış `y[n] = y[n-N] + 1` ile doğrusal büyür).
+- $a = 1$ marjinal durumu ölçümle değil, analitik olarak değerlendirilmiştir
+  (basamak girişte çıkış $y[n] = y[n-N] + 1$ ile doğrusal büyür).
 - Giriş sinyali `audio/clean_input.wav` (16 kHz, mono, 2 s); yoksa
   `tools/dsp_generate_demo_audio.m` deterministik chirp üretir.
 
